@@ -1,0 +1,3616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>语文四下学习台 · 统编版</title>
+<style>
+  :root {
+    --bg: #faf7f2;
+    --surface: #ffffff;
+    --surface-soft: #f4efe6;
+    --surface-tint: #edf5f3;
+    --text: #2a2e2c;
+    --text-muted: #666c68;
+    --border: #e5ddd0;
+    --border-strong: #d0c5b4;
+    --primary: #2e7d6f;
+    --primary-hover: #24665a;
+    --primary-light: #e6f2ef;
+    --coral: #d45b47;
+    --coral-light: #fceee9;
+    --amber: #c9821f;
+    --amber-light: #fdf4e4;
+    --blue: #3b6ea5;
+    --blue-light: #ecf2f9;
+    --shadow-sm: 0 1px 3px rgba(42, 46, 44, 0.06);
+    --shadow-md: 0 4px 14px rgba(42, 46, 44, 0.08);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    --font-serif: "Kaiti SC", "STKaiti", "KaiTi", "FangSong", "Songti SC", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: 15px;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    transition: background .15s, border-color .15s, transform .08s, opacity .15s;
+  }
+  button:active { transform: scale(0.98); }
+  button:disabled { opacity: 0.52; cursor: not-allowed; }
+
+  /* Header */
+  .app-header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(250, 247, 242, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1120px; margin: 0 auto;
+    padding: 10px 16px;
+    display: flex; align-items: center; gap: 12px; justify-content: space-between;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    min-width: 0;
+  }
+  .brand-badge {
+    width: 38px; height: 38px; border-radius: 11px;
+    background: var(--primary); color: #fff;
+    display: grid; place-items: center;
+    font-family: var(--font-serif);
+    font-size: 20px; font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(46, 125, 111, 0.28);
+  }
+  .brand-text h1 {
+    margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .brand-sub {
+    font-size: 11.5px; color: var(--text-muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .header-actions {
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+    background: var(--surface-soft); color: var(--text-muted);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .status-pill.warn { background: var(--amber-light); color: #9c610d; border-color: #eed097; }
+  .status-pill.ok { background: var(--primary-light); color: var(--primary); border-color: #b7dbd3; }
+  .status-pill.busy { background: var(--blue-light); color: var(--blue); border-color: #bfd4eb; }
+  .status-pill.due { background: var(--coral-light); color: var(--coral); border-color: #ecc2b8; }
+
+  /* Tabs */
+  .nav-bar {
+    max-width: 1120px; margin: 0 auto;
+    padding: 0 16px 8px;
+    display: flex; gap: 6px; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 999px;
+    font-size: 14px; font-weight: 600;
+    color: var(--text-muted);
+    background: transparent;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    min-height: 38px;
+  }
+  .nav-tab:hover { background: var(--surface-soft); color: var(--text); }
+  .nav-tab.active {
+    background: var(--primary); color: #fff;
+    box-shadow: 0 2px 6px rgba(46, 125, 111, 0.24);
+  }
+  .tab-count {
+    font-size: 11px; padding: 1px 6px; border-radius: 999px;
+    background: rgba(212, 91, 71, 0.16); color: var(--coral);
+    font-weight: 700;
+  }
+  .nav-tab.active .tab-count {
+    background: rgba(255,255,255,0.28); color: #fff;
+  }
+
+  /* Main layout */
+  .container {
+    max-width: 1120px; margin: 0 auto;
+    padding: 16px 16px 88px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn .18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+  /* Cards & surfaces */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 14px;
+  }
+  .card-title {
+    margin: 0 0 10px;
+    font-size: 16px; font-weight: 700;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .card-soft {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 780px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .hide-mobile { display: none !important; }
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 15px; border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 600;
+    min-height: 40px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--text);
+  }
+  .btn:hover:not(:disabled) { background: var(--surface-soft); }
+  .btn-primary {
+    background: var(--primary); color: #fff; border-color: var(--primary);
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn-coral {
+    background: var(--coral); color: #fff; border-color: var(--coral);
+  }
+  .btn-coral:hover:not(:disabled) { background: #be4c3a; }
+  .btn-amber {
+    background: var(--amber-light); color: #9c610d; border-color: #e6c17d;
+  }
+  .btn-soft {
+    background: var(--primary-light); color: var(--primary); border-color: #b7dbd3;
+  }
+  .btn-ghost {
+    border-color: transparent; background: transparent; color: var(--text-muted);
+    padding: 6px 10px; min-height: 34px;
+  }
+  .btn-ghost:hover:not(:disabled) { background: var(--surface-soft); color: var(--text); }
+  .btn-sm { padding: 6px 11px; font-size: 13px; min-height: 34px; border-radius: 8px; }
+  .btn-lg { padding: 12px 22px; font-size: 16px; min-height: 48px; border-radius: 12px; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  /* Form controls */
+  label.field {
+    display: flex; flex-direction: column; gap: 5px;
+    font-size: 13px; font-weight: 600; color: var(--text-muted);
+  }
+  .input, .select, .textarea {
+    width: 100%; padding: 9px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: #fff; color: var(--text);
+    font-size: 14.5px; line-height: 1.5;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .input:focus, .select:focus, .textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(46, 125, 111, 0.14);
+  }
+  .textarea { min-height: 92px; resize: vertical; }
+  .helper { font-size: 12.5px; color: var(--text-muted); font-weight: 400; margin-top: 2px; }
+
+  /* Chips / unit selector */
+  .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 600;
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border-strong);
+    min-height: 36px;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .chip:hover { background: var(--surface-soft); }
+  .chip.active {
+    background: var(--primary-light); color: var(--primary);
+    border-color: var(--primary);
+  }
+  .tag {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 8px; border-radius: 6px;
+    font-size: 12px; font-weight: 600;
+    background: var(--surface-soft); color: var(--text-muted);
+  }
+  .tag.green { background: var(--primary-light); color: var(--primary); }
+  .tag.coral { background: var(--coral-light); color: var(--coral); }
+  .tag.amber { background: var(--amber-light); color: #9c610d; }
+  .tag.blue { background: var(--blue-light); color: var(--blue); }
+
+  /* Banner notice */
+  .notice {
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 13.5px;
+    display: flex; align-items: flex-start; gap: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    margin-bottom: 12px;
+  }
+  .notice.warn { background: var(--amber-light); border-color: #eed097; color: #7c4d0a; }
+  .notice.info { background: var(--blue-light); border-color: #bfd4eb; color: #284e77; }
+  .notice.ok { background: var(--primary-light); border-color: #b7dbd3; color: #1e5b50; }
+  .notice.err { background: var(--coral-light); border-color: #ecc2b8; color: #9e3928; }
+
+  /* Unit summary & lessons */
+  .unit-hero {
+    background: linear-gradient(135deg, #edf5f3 0%, #f7f3ea 100%);
+    border: 1px solid #d2e3de;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .unit-hero h2 { margin: 0 0 6px; font-size: 19px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lesson-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .lesson-pill {
+    padding: 5px 11px; border-radius: 8px;
+    background: #fff; border: 1px solid var(--border);
+    font-size: 13.5px; font-weight: 600;
+  }
+  .lesson-pill.ext { border-style: dashed; color: var(--text-muted); }
+
+  /* Word grid */
+  .word-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 9px;
+  }
+  .word-item {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 9px 11px;
+    display: flex; flex-direction: column; gap: 2px;
+    cursor: pointer; user-select: none;
+    transition: border-color .15s, background .15s;
+  }
+  .word-item:hover { border-color: var(--primary); }
+  .word-item.selected { background: var(--primary-light); border-color: var(--primary); }
+  .word-item .w-main { font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  .word-item .w-ctx { font-size: 12px; color: var(--text-muted); line-height: 1.35; }
+  .word-item .w-py { font-size: 11.5px; color: var(--primary); font-family: var(--font-sans); }
+
+  /* Dictation stage */
+  .dict-stage {
+    text-align: center;
+    padding: 28px 18px;
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, #fff 0%, #f6f2ea 100%);
+    border: 1.5px solid var(--border-strong);
+  }
+  .dict-progress { font-size: 13.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 10px; }
+  .dict-word {
+    font-family: var(--font-serif);
+    font-size: 46px; font-weight: 700; letter-spacing: 4px;
+    min-height: 70px; display: flex; align-items: center; justify-content: center;
+    margin: 6px 0;
+  }
+  .dict-word.masked { color: var(--border-strong); letter-spacing: 8px; }
+  .dict-ctx { font-size: 15px; color: var(--text-muted); min-height: 24px; margin-bottom: 16px; }
+  .progress-track {
+    width: 100%; height: 7px; border-radius: 999px;
+    background: var(--surface-soft); overflow: hidden; margin: 12px 0;
+  }
+  .progress-fill { height: 100%; background: var(--primary); transition: width .25s ease; }
+
+  /* Grading board */
+  .grade-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 12px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: #fff;
+    margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .grade-row.wrong { background: var(--coral-light); border-color: #ecc2b8; }
+  .grade-row.right { background: var(--primary-light); border-color: #b7dbd3; }
+
+  /* Classics reader */
+  .poem-card {
+    background: linear-gradient(180deg, #fffdf9 0%, #f8f3e9 100%);
+    border: 1px solid #dfd5c5;
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .poem-header { text-align: center; margin-bottom: 14px; }
+  .poem-title { font-family: var(--font-serif); font-size: 26px; font-weight: 700; margin: 0 0 4px; }
+  .poem-meta { font-size: 14px; color: var(--text-muted); }
+  .poem-body {
+    font-family: var(--font-serif);
+    font-size: 22px; line-height: 2;
+    text-align: center;
+    max-width: 680px; margin: 0 auto 16px;
+  }
+  .poem-body.prose { text-align: left; text-indent: 2em; font-size: 20px; line-height: 2.05; }
+  .cloze-blank {
+    display: inline-block;
+    min-width: 1.3em;
+    padding: 0 4px; margin: 0 1px;
+    border-bottom: 2px solid var(--primary);
+    color: transparent;
+    background: rgba(46, 125, 111, 0.08);
+    border-radius: 3px 3px 0 0;
+    cursor: pointer; user-select: none;
+    transition: color .15s, background .15s;
+  }
+  .cloze-blank.revealed { color: var(--primary); background: rgba(46, 125, 111, 0.14); font-weight: 700; }
+
+  /* Quiz cards */
+  .q-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 18px;
+    margin-bottom: 14px; box-shadow: var(--shadow-sm);
+  }
+  .q-card.correct { border-color: #9ecfc4; background: #fbfefe; }
+  .q-card.wrong { border-color: #eab9ae; background: #fffbfa; }
+  .q-stem { font-size: 16px; font-weight: 600; line-height: 1.65; margin: 8px 0 12px; white-space: pre-wrap; }
+  .opt-list { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    text-align: left; width: 100%;
+    padding: 11px 14px; border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: #fff; font-size: 15px;
+    display: flex; align-items: flex-start; gap: 10px;
+    min-height: 44px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-tint); }
+  .opt-btn.picked { border-color: var(--blue); background: var(--blue-light); }
+  .opt-btn.right { border-color: var(--primary); background: var(--primary-light); color: #1a544a; font-weight: 600; }
+  .opt-btn.wrong { border-color: var(--coral); background: var(--coral-light); color: #8c2e1f; }
+  .opt-key {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--surface-soft); color: var(--text);
+    display: grid; place-items: center; font-size: 13px; font-weight: 700;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .q-explain {
+    margin-top: 12px; padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-soft); border-left: 4px solid var(--primary);
+    font-size: 14px; line-height: 1.65; white-space: pre-wrap;
+  }
+  .q-verify {
+    margin-top: 9px; padding: 10px 13px;
+    border-radius: var(--radius-sm);
+    background: var(--blue-light); border-left: 4px solid var(--blue);
+    font-size: 13.5px; line-height: 1.6; white-space: pre-wrap;
+  }
+
+  /* Mistakes stats */
+  .stat-row {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 640px) { .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .stat-box {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 12px 14px; cursor: pointer; transition: border-color .15s;
+  }
+  .stat-box.active { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(46, 125, 111, 0.12); }
+  .stat-num { font-size: 26px; font-weight: 800; line-height: 1.15; }
+  .stat-lbl { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(25, 30, 28, 0.48);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 16px;
+    max-width: 580px; width: 100%; max-height: 88vh; overflow-y: auto;
+    padding: 20px; box-shadow: 0 18px 48px rgba(0,0,0,0.2);
+  }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .modal-head h3 { margin: 0; font-size: 17px; }
+
+  /* Toast */
+  .toast-wrap {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    z-index: 95; display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    max-width: calc(100vw - 32px);
+  }
+  .toast {
+    background: #232a27; color: #fff;
+    padding: 10px 16px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 600;
+    box-shadow: var(--shadow-md);
+    animation: fadeIn .18s ease;
+    text-align: center;
+  }
+
+  /* Print preview area */
+  .print-sheet {
+    background: #fff;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 26px 28px;
+    color: #111;
+    box-shadow: var(--shadow-md);
+    max-width: 820px; margin: 0 auto;
+    font-family: var(--font-serif);
+  }
+  .ps-head {
+    text-align: center; border-bottom: 2px solid #222;
+    padding-bottom: 10px; margin-bottom: 16px;
+  }
+  .ps-head h2 { margin: 0 0 6px; font-size: 22px; letter-spacing: 2px; }
+  .ps-meta {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    font-size: 13.5px; font-family: var(--font-sans);
+  }
+  .ps-dict-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 24px;
+  }
+  .ps-dict-item {
+    display: flex; align-items: flex-end; gap: 8px;
+    border-bottom: 1px solid #999; padding: 8px 0 4px;
+    min-height: 44px;
+  }
+  .ps-dict-no { font-family: var(--font-sans); font-size: 12px; color: #555; min-width: 24px; }
+  .ps-tianzige {
+    display: flex; gap: 4px; align-items: center;
+  }
+  .tz-box {
+    width: 34px; height: 34px;
+    border: 1px solid #777;
+    position: relative; flex-shrink: 0;
+  }
+  .tz-box::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%;
+    border-top: 1px dashed #ccc;
+  }
+  .tz-box::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 50%;
+    border-left: 1px dashed #ccc;
+  }
+  .ps-ctx-small { font-family: var(--font-sans); font-size: 11.5px; color: #555; margin-left: 4px; }
+  .ps-poem-block { margin-bottom: 20px; page-break-inside: avoid; }
+  .ps-line {
+    border-bottom: 1px solid #888;
+    min-height: 36px; margin: 10px 0;
+    font-size: 16px; display: flex; align-items: flex-end; padding-bottom: 4px;
+  }
+  .ps-q-item {
+    margin-bottom: 16px; padding-bottom: 10px;
+    border-bottom: 1px dashed #ddd;
+    page-break-inside: avoid;
+    font-family: var(--font-sans); font-size: 14px; line-height: 1.6;
+  }
+  .ps-ans-page {
+    margin-top: 26px; padding-top: 14px;
+    border-top: 2px dashed #666;
+    page-break-before: always;
+    font-family: var(--font-sans); font-size: 13px;
+  }
+
+  /* Bottom bar mobile */
+  .mobile-hint { display: none; }
+  .code-block {
+    background: #1e2421; color: #e8f1ed;
+    padding: 12px 14px; border-radius: var(--radius-sm);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px; line-height: 1.55;
+    overflow-x: auto; white-space: pre;
+    margin: 8px 0;
+  }
+  .muted { color: var(--text-muted); }
+  .small { font-size: 13px; }
+  .divider { height: 1px; background: var(--border); margin: 14px 0; }
+  .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .mt-1 { margin-top: 6px; }
+  .mt-2 { margin-top: 12px; }
+  .mb-1 { margin-bottom: 6px; }
+  .mb-2 { margin-bottom: 12px; }
+
+  @media print {
+    @page { size: A4; margin: 13mm 14mm; }
+    body { background: #fff !important; }
+    .app-header, .no-print, .modal-backdrop, .toast-wrap { display: none !important; }
+    .container { max-width: 100%; padding: 0; margin: 0; }
+    .panel { display: none !important; }
+    #panel-print { display: block !important; }
+    .print-sheet {
+      border: none !important; box-shadow: none !important;
+      padding: 0 !important; max-width: 100% !important;
+    }
+    .ps-ans-page { page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">语</div>
+      <div class="brand-text">
+        <h1>语文四下学习台</h1>
+        <div class="brand-sub">统编版六三制 · 零后端家庭自用版</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="aiQueuePill" class="status-pill hide-mobile">AI 就绪</span>
+      <button id="backupPill" class="status-pill" onclick="switchTab('settings')" title="点击查看备份与设置">未备份</button>
+      <button class="btn btn-sm" onclick="switchTab('settings')">⚙️ 设置</button>
+    </div>
+  </div>
+  <nav class="nav-bar" aria-label="主导航">
+    <button class="nav-tab active" data-tab="dictation" onclick="switchTab('dictation')">🎧 目录与听写</button>
+    <button class="nav-tab" data-tab="classics" onclick="switchTab('classics')">📜 古诗文与积累</button>
+    <button class="nav-tab" data-tab="practice" onclick="switchTab('practice')">✨ AI 智能出题</button>
+    <button class="nav-tab" data-tab="mistakes" onclick="switchTab('mistakes')">📕 错题本 <span id="dueBadge" class="tab-count" style="display:none">0</span></button>
+    <button class="nav-tab" data-tab="print" onclick="switchTab('print')">🖨️ A4 打印单</button>
+  </nav>
+</header>
+
+<main class="container">
+
+  <!-- ==================== 1. 目录与听写 ==================== -->
+  <section id="panel-dictation" class="panel active">
+    <div class="card">
+      <div class="flex-between mb-1">
+        <strong>选择单元 / 词表</strong>
+        <div class="btn-group">
+          <button class="btn btn-sm" onclick="openCustomWordsModal()">＋ 管理自定义词表</button>
+        </div>
+      </div>
+      <div id="dictUnitChips" class="chip-row"></div>
+    </div>
+
+    <div id="unitHeroContainer"></div>
+
+    <!-- Word selection + dictation launcher -->
+    <div class="card" id="dictPrepCard">
+      <div class="card-title">
+        <span>听写词表 <span id="wordCountInfo" class="tag green"></span></span>
+        <div class="btn-group">
+          <button class="btn btn-sm" onclick="selectAllWords(true)">全选</button>
+          <button class="btn btn-sm" onclick="selectAllWords(false)">全不选</button>
+          <button class="btn btn-sm" onclick="selectPolyWords()">仅选易错/多音</button>
+          <button class="btn btn-sm" onclick="goPrint('dictation')">🖨️ 打印听写纸</button>
+        </div>
+      </div>
+
+      <div id="wordGrid" class="word-grid mb-2"></div>
+
+      <div class="card-soft">
+        <div class="grid-3">
+          <label class="field">
+            每个词读几遍
+            <select id="dictRepeat" class="select">
+              <option value="1">1 遍</option>
+              <option value="2" selected>2 遍（推荐）</option>
+              <option value="3">3 遍</option>
+            </select>
+          </label>
+          <label class="field">
+            每词停顿间隔
+            <select id="dictPause" class="select">
+              <option value="3">3 秒（快速）</option>
+              <option value="5" selected>5 秒（适中）</option>
+              <option value="8">8 秒（宽裕）</option>
+              <option value="12">12 秒（慢写）</option>
+            </select>
+          </label>
+          <label class="field">
+            朗读语速：<span id="dictRateVal">0.88</span>×
+            <input id="dictRate" type="range" min="0.6" max="1.2" step="0.04" value="0.88" oninput="document.getElementById('dictRateVal').textContent=this.value" />
+          </label>
+        </div>
+        <div class="flex-between mt-2">
+          <div class="btn-group" style="font-size:13.5px">
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+              <input id="dictUseCtx" type="checkbox" checked />
+              播报语境提示（防多音字/同音词误读）
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+              <input id="dictShuffle" type="checkbox" />
+              打乱顺序
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+              <input id="dictMask" type="checkbox" checked />
+              听写时隐藏词语
+            </label>
+          </div>
+          <div class="btn-group">
+            <button class="btn" onclick="testSpeechSample()">🔊 试听语音</button>
+            <button class="btn btn-primary btn-lg" onclick="startDictation()">▶ 开始听写</button>
+          </div>
+        </div>
+        <div id="voiceWarnBox" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <!-- Active Dictation Stage -->
+    <div id="dictStageCard" class="card" style="display:none">
+      <div class="dict-stage">
+        <div class="dict-progress" id="dictProgressText">第 1 / 10 题</div>
+        <div class="progress-track"><div id="dictProgressBar" class="progress-fill" style="width:0%"></div></div>
+        <div id="dictDisplayWord" class="dict-word masked">□□</div>
+        <div id="dictDisplayCtx" class="dict-ctx">准备就绪…</div>
+        <div id="dictCountdownText" class="muted small mb-2">快捷键：空格 暂停/继续 ｜ → 下一个 ｜ R 重读</div>
+        <div class="btn-group" style="justify-content:center">
+          <button class="btn" onclick="dictPrev()">← 上一个</button>
+          <button class="btn" onclick="dictReplay()">🔁 重读当前词</button>
+          <button class="btn btn-amber" id="dictPauseBtn" onclick="dictTogglePause()">⏸ 暂停</button>
+          <button class="btn" onclick="dictTogglePeek()" id="dictPeekBtn">👁 偷看一下</button>
+          <button class="btn btn-primary" onclick="dictNext()">下一个 →</button>
+        </div>
+        <div class="btn-group mt-2" style="justify-content:center">
+          <button class="btn btn-sm" onclick="finishDictationToGrade()">提前结束并批改</button>
+          <button class="btn btn-sm btn-ghost" onclick="exitDictation()">取消退出</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grading board -->
+    <div id="dictGradeCard" class="card" style="display:none">
+      <div class="card-title">
+        <span>听写批改板（点击勾选错词）</span>
+        <div class="btn-group">
+          <button class="btn btn-sm" onclick="markAllDict(true)">全部写对</button>
+          <button class="btn btn-sm btn-coral" onclick="saveDictMistakes()">📕 将错词加入错题本</button>
+          <button class="btn btn-sm" onclick="goPrint('dictation')">🖨️ 打印本次词单</button>
+          <button class="btn btn-sm btn-ghost" onclick="exitDictation()">返回选词</button>
+        </div>
+      </div>
+      <div id="dictGradeSummary" class="notice info"></div>
+      <div id="dictGradeList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. 古诗文与积累 ==================== -->
+  <section id="panel-classics" class="panel">
+    <div class="card">
+      <div class="flex-between mb-1">
+        <strong>四下必背古诗词 · 文言文 · 日积月累（本地精确原文）</strong>
+        <span class="tag green">纯离线背诵 · 零幻觉</span>
+      </div>
+      <div id="classicsChips" class="chip-row"></div>
+    </div>
+
+    <div id="classicViewer"></div>
+  </section>
+
+  <!-- ==================== 3. AI 智能出题 ==================== -->
+  <section id="panel-practice" class="panel">
+    <div class="card">
+      <div class="card-title">
+        <span>AI 动态出题台</span>
+        <div class="btn-group">
+          <span id="practiceApiState" class="tag">检查配置…</span>
+          <button class="btn btn-sm" onclick="switchTab('settings')">接口设置</button>
+        </div>
+      </div>
+
+      <div id="practiceNoKeyWarn" class="notice warn" style="display:none">
+        <span>⚠️</span>
+        <div>还没有填写 API Key。你可以先离线使用「目录与听写 / 古诗文挖空背诵 / A4 打印单」；填写智谱免费档 <code>glm-4.7-flash</code>（或其他 OpenAI 兼容接口）后即可开启 AI 出题。</div>
+      </div>
+
+      <div class="grid-3">
+        <label class="field">
+          范围（单元）
+          <select id="pracUnit" class="select" onchange="syncPracticeClassicOptions()"></select>
+        </label>
+        <label class="field">
+          练习题型（每次只出一类，防截断）
+          <select id="pracType" class="select" onchange="onPracticeTypeChange()">
+            <option value="polyphone">字词与多音字辨析（选择）</option>
+            <option value="error_fix">病句修改（四下高频）</option>
+            <option value="sentence">句型转换（把/被/反问/转述/缩扩句）</option>
+            <option value="element">语文要素与手法辨析（选择）</option>
+            <option value="classic">古诗文挖空与理解（基于原文）</option>
+            <option value="reading">短文阅读拆得分点（粘贴短段落）</option>
+            <option value="writing">习作片段升格脚手架（不代写全文）</option>
+          </select>
+        </label>
+        <label class="field" id="pracCountWrap">
+          出题数量
+          <select id="pracCount" class="select">
+            <option value="3">3 道（快速）</option>
+            <option value="5" selected>5 道（推荐）</option>
+            <option value="8">8 道（进阶）</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="pracClassicWrap" class="mt-2" style="display:none">
+        <label class="field">
+          指定本地古诗文 / 积累篇目（直接注入原文防胡编）
+          <select id="pracClassicId" class="select"></select>
+        </label>
+      </div>
+
+      <div id="pracTextWrap" class="mt-2" style="display:none">
+        <label class="field">
+          <span id="pracTextLabel">粘贴短文段落（100～400 字）</span>
+          <textarea id="pracSourceText" class="textarea" placeholder="在此粘贴课文片段、课外短文或孩子的习作片段……"></textarea>
+          <span id="pracTextHelper" class="helper"></span>
+        </label>
+      </div>
+
+      <div class="flex-between mt-2">
+        <div class="small muted" id="pracElementHint"></div>
+        <div class="btn-group">
+          <button id="pracCancelBtn" class="btn btn-sm" style="display:none" onclick="cancelActiveAI()">⏹ 取消请求</button>
+          <button id="pracGenBtn" class="btn btn-primary btn-lg" onclick="generatePractice()">✨ 生成练习</button>
+        </div>
+      </div>
+      <div id="pracStatusBox" class="mt-2"></div>
+    </div>
+
+    <div id="pracResultToolbar" class="card" style="display:none">
+      <div class="flex-between">
+        <strong id="pracResultTitle">本次练习</strong>
+        <div class="btn-group">
+          <button class="btn btn-sm" onclick="goPrint('quiz')">🖨️ 打印本次练习卷</button>
+          <button class="btn btn-sm btn-ghost" onclick="clearCurrentQuiz()">清空</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pracQuizContainer"></div>
+  </section>
+
+  <!-- ==================== 4. 错题本 ==================== -->
+  <section id="panel-mistakes" class="panel">
+    <div class="stat-row">
+      <div class="stat-box active" data-filter="due" onclick="setMistakeFilter('due')">
+        <div class="stat-num" id="statDue" style="color:var(--coral)">0</div>
+        <div class="stat-lbl">今日到期复习</div>
+      </div>
+      <div class="stat-box" data-filter="all" onclick="setMistakeFilter('all')">
+        <div class="stat-num" id="statAll">0</div>
+        <div class="stat-lbl">未掌握全部</div>
+      </div>
+      <div class="stat-box" data-filter="flagged" onclick="setMistakeFilter('flagged')">
+        <div class="stat-num" id="statFlagged" style="color:var(--amber)">0</div>
+        <div class="stat-lbl">待复核（存疑）</div>
+      </div>
+      <div class="stat-box" data-filter="mastered" onclick="setMistakeFilter('mastered')">
+        <div class="stat-num" id="statMastered" style="color:var(--primary)">0</div>
+        <div class="stat-lbl">已掌握归档</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="flex-between">
+        <div class="btn-group">
+          <select id="mistakeUnitFilter" class="select" style="width:auto" onchange="renderMistakes()">
+            <option value="all">全部单元</option>
+          </select>
+          <select id="mistakeTypeFilter" class="select" style="width:auto" onchange="renderMistakes()">
+            <option value="all">全部题型</option>
+            <option value="dictation">听写错词</option>
+            <option value="polyphone">字词/多音字</option>
+            <option value="error_fix">病句修改</option>
+            <option value="sentence">句型转换</option>
+            <option value="element">语文要素</option>
+            <option value="classic">古诗文</option>
+            <option value="reading">短文阅读</option>
+            <option value="manual">手动录入</option>
+          </select>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-sm" onclick="openAddMistakeModal()">＋ 手动录入错题</button>
+          <button class="btn btn-sm btn-primary" onclick="goPrint('mistakes')">🖨️ 打印当前错题单</button>
+        </div>
+      </div>
+      <div class="small muted mt-1">艾宾浩斯复习间隔：<strong>1 → 2 → 4 → 7 → 15 天</strong>（答对自动进阶，答错重置为 1 天，点“太简单”直接归档）。</div>
+    </div>
+
+    <div id="mistakeList"></div>
+  </section>
+
+  <!-- ==================== 5. A4 打印单 ==================== -->
+  <section id="panel-print" class="panel">
+    <div class="card no-print">
+      <div class="card-title">
+        <span>A4 打印单生成器</span>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ 打印 / 存为 PDF</button>
+      </div>
+      <div class="grid-3">
+        <label class="field">
+          打印模板
+          <select id="printMode" class="select" onchange="onPrintModeChange()">
+            <option value="dictation">听写纸（田字格/横线）</option>
+            <option value="classic">古诗文默写单</option>
+            <option value="mistakes">错题复习单</option>
+            <option value="quiz">当前 AI 练习卷</option>
+          </select>
+        </label>
+        <label class="field" id="printUnitWrap">
+          选择单元 / 篇目
+          <select id="printUnit" class="select" onchange="renderPrintSheet()"></select>
+        </label>
+        <label class="field">
+          学生姓名（可选）
+          <input id="printStudentName" class="input" placeholder="如：小明" oninput="renderPrintSheet()" />
+        </label>
+      </div>
+      <div class="btn-group mt-2" style="font-size:13.5px">
+        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+          <input id="printShowAns" type="checkbox" checked onchange="renderPrintSheet()" />
+          末尾附参考答案页（翻页打印）
+        </label>
+        <label id="printDictBoxOpt" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+          <input id="printUseTianzige" type="checkbox" checked onchange="renderPrintSheet()" />
+          显示田字格
+        </label>
+        <label id="printDictCtxOpt" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+          <input id="printShowCtx" type="checkbox" checked onchange="renderPrintSheet()" />
+          括号附语境提示
+        </label>
+      </div>
+    </div>
+
+    <div id="printPreviewWrap"></div>
+  </section>
+
+  <!-- ==================== 6. 设置与备份 ==================== -->
+  <section id="panel-settings" class="panel">
+    <div class="notice warn">
+      <span>🔐</span>
+      <div><strong>安全边界提醒：</strong>API Key 仅保存在本机浏览器的 <code>localStorage</code> 中，不会上传给任何第三方。<strong>切勿将填了 Key 的 HTML 文件上传到公开 GitHub、博客或共享网盘。</strong></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>大模型接口配置</span>
+        <div class="btn-group">
+          <button class="btn btn-sm" onclick="applyPreset('zhipu')">智谱免费档预设</button>
+          <button id="lockToggleBtn" class="btn btn-sm" onclick="toggleParentLock()">🔓 家长锁定：关</button>
+        </div>
+      </div>
+
+      <div id="settingsLockMask" class="notice info" style="display:none">
+        <span>🔒</span>
+        <div style="flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <span>家长已锁定设置区，防止孩子误改 Key 或误删数据。</span>
+          <button class="btn btn-sm btn-primary" onclick="unlockSettingsPrompt()">输入 PIN 解锁</button>
+        </div>
+      </div>
+
+      <div id="settingsFormWrap">
+        <div id="nativeEnvBadge" style="margin-bottom:10px"></div>
+        <div class="grid-2">
+          <label class="field">
+            Base URL（OpenAI 兼容端点）
+            <input id="cfgBaseUrl" class="input" placeholder="https://open.bigmodel.cn/api/paas/v4" oninput="updateModelCostHint()" />
+            <span class="helper">代码会自动拼接 <code>/chat/completions</code>；若使用代理 Worker，填 Worker 根地址即可。</span>
+          </label>
+          <label class="field">
+            模型名称（可自由修改，防平台更迭）
+            <input id="cfgModel" class="input" placeholder="glm-4.7-flash" oninput="updateModelCostHint()" />
+            <span class="helper">快捷填入：
+              <button class="btn-ghost" type="button" style="padding:1px 6px;font-size:12px;color:var(--primary);font-weight:700" onclick="document.getElementById('cfgModel').value='glm-4.7-flash';updateModelCostHint()">glm-4.7-flash（免费）</button>
+              <span id="modelCostHint" style="margin-left:6px"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="grid-2 mt-2">
+          <label class="field">
+            API Key
+            <div style="display:flex;gap:6px">
+              <input id="cfgApiKey" type="password" class="input" placeholder="粘贴你的 API Key" autocomplete="off" />
+              <button class="btn" type="button" onclick="toggleKeyVis()" title="显示/隐藏">👁</button>
+            </div>
+            <span class="helper">若你的 Cloudflare Worker 已配置环境变量 Key，这里可留空。</span>
+          </label>
+          <label class="field">
+            Thinking 思考模式（针对 glm-4.7-flash 等混合思考模型）
+            <select id="cfgThinking" class="select">
+              <option value="disabled">disabled — 默认关闭（推荐：响应快、防截断）</option>
+              <option value="auto">auto — 仅阅读拆点/习作升格时开启</option>
+              <option value="enabled">enabled — 全部开启深度思考（较慢）</option>
+              <option value="omit">omit — 不传该字段（兼容第三方平台）</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid-2 mt-2">
+          <label class="field">
+            语音朗读音色（听写台用）
+            <select id="cfgVoice" class="select"></select>
+            <span class="helper">若未检测到中文语音，请检查系统语音包设置，或听写时勾选“语境提示”。</span>
+          </label>
+          <div style="display:flex;flex-direction:column;justify-content:center;gap:8px">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer">
+              <input id="cfgJsonMode" type="checkbox" checked />
+              启用 <code>response_format: json_object</code>（若接口报错将自动降级重试）
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer">
+              <input id="cfgWorkerProxy" type="checkbox" />
+              代理模式（允许 API Key 留空，由转发代理注入）
+            </label>
+          </div>
+        </div>
+
+        <div class="btn-group mt-2">
+          <button class="btn btn-primary" onclick="saveSettings()">💾 保存设置</button>
+          <button class="btn btn-soft" onclick="runConnectivityTest()">🔌 第 0 步：连通性与 CORS 实测</button>
+          <button class="btn" onclick="testSpeechSample()">🔊 试听语音</button>
+        </div>
+        <div id="testResultBox" class="mt-2"></div>
+
+        <details class="mt-2 card-soft">
+          <summary style="cursor:pointer;font-weight:700;font-size:14px">若实测提示 CORS 跨域拦截：点击查看 25 行 Cloudflare Workers 免费代理代码</summary>
+          <div class="small muted mt-1">部署到 Cloudflare Workers 后，把上面的 Base URL 改成你的 Worker 域名即可（支持平板多端免填 Key）。</div>
+          <div class="code-block" id="workerCodeBlock">export default {
+  async fetch(request, env) {
+    const cors = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    };
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    if (request.method !== "POST") return new Response("Only POST", { status: 405, headers: cors });
+    const auth = request.headers.get("Authorization") || `Bearer ${env.ZHIPU_API_KEY}`;
+    const resp = await fetch("https://open.bigmodel.cn/api/paas/v4/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": auth },
+      body: await request.text(),
+    });
+    return new Response(await resp.text(), {
+      status: resp.status,
+      headers: { ...cors, "Content-Type": "application/json; charset=utf-8" },
+    });
+  },
+};</div>
+          <button class="btn btn-sm" onclick="copyText(document.getElementById('workerCodeBlock').textContent, '已复制 Worker 代码')">复制代码</button>
+        </details>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>数据备份与恢复（防 Safari 清缓存丢错题）</span>
+        <span id="backupStatusText" class="tag"></span>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="exportFullBackup()">⬇️ 导出完整备份 JSON</button>
+        <button class="btn" onclick="copyBackupJsonText()">📋 复制备份 JSON 文本</button>
+        <button class="btn" onclick="openPasteBackupModal()">📥 粘贴恢复备份</button>
+        <label class="btn" style="cursor:pointer">
+          ⬆️ 导入备份 JSON（合并）
+          <input type="file" accept=".json" style="display:none" onchange="importFullBackup(event, 'merge')" />
+        </label>
+        <label class="btn" style="cursor:pointer">
+          ♻️ 导入备份 JSON（覆盖）
+          <input type="file" accept=".json" style="display:none" onchange="importFullBackup(event, 'replace')" />
+        </label>
+        <button class="btn btn-coral" onclick="clearAllMistakes()">清空错题本</button>
+      </div>
+      <div class="helper mt-1">导出文件默认<strong>不包含 API Key</strong>（保护安全）；在安卓 App 内若文件下载无反应，可直接使用「复制/粘贴备份 JSON 文本」。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>教材目录 JSON 管理（方便 2027 春新教材微调）</span>
+        <span class="tag blue">当前内置：统编版四下（8 单元 / 27 课）</span>
+      </div>
+      <p class="small muted" style="margin:0 0 10px">
+        已按现行统编版四年级下册核对录入（含 <code>24* 黄继光</code>、<code>芙蓉楼送辛渐 / 塞下曲 / 墨梅</code>、<code>囊萤夜读 / 铁杵成针</code> 及各园地日积月累）。若孩子拿到的新印次实体课本有局部调整，可导出目录 JSON 修改后再导入。
+      </p>
+      <div class="btn-group">
+        <button class="btn" onclick="exportCatalogJson()">⬇️ 导出当前目录 JSON</button>
+        <label class="btn" style="cursor:pointer">
+          ⬆️ 导入自定义目录 JSON
+          <input type="file" accept=".json" style="display:none" onchange="importCatalogJson(event)" />
+        </label>
+        <button class="btn" onclick="resetCatalogToDefault()">↩ 恢复内置目录</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== MODALS ==================== -->
+<div id="customWordsModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('customWordsModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>管理自定义词表</h3>
+      <button class="btn btn-sm btn-ghost" onclick="closeModal('customWordsModal')">✕</button>
+    </div>
+    <p class="small muted" style="margin-top:0">每行一个词语；可用竖线 <code>|</code> 添加语境提示（防听写多音字读错），例如：<code>倔强|脾气倔强、不屈服</code>。也支持用逗号或空格批量分隔。</p>
+    <label class="field mb-2">
+      词表名称
+      <input id="customListName" class="input" placeholder="如：期中易错字词 / 第1周听写" />
+    </label>
+    <label class="field mb-2">
+      词语内容
+      <textarea id="customListRaw" class="textarea" style="min-height:140px" placeholder="慰藉|安慰、抚慰的慰藉&#10;剥莲蓬|bāo，剥皮&#10;率领|shuài，带领"></textarea>
+    </label>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="saveCustomWordList()">保存词表</button>
+      <button class="btn" onclick="closeModal('customWordsModal')">取消</button>
+    </div>
+    <div id="existingCustomLists" class="mt-2"></div>
+  </div>
+</div>
+
+<div id="addMistakeModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('addMistakeModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>手动录入错题</h3>
+      <button class="btn btn-sm btn-ghost" onclick="closeModal('addMistakeModal')">✕</button>
+    </div>
+    <div class="grid-2 mb-2">
+      <label class="field">
+        所属单元
+        <select id="mmUnit" class="select"></select>
+      </label>
+      <label class="field">
+        题型
+        <select id="mmType" class="select">
+          <option value="dictation">听写错词</option>
+          <option value="polyphone">字词/多音字</option>
+          <option value="error_fix">病句修改</option>
+          <option value="sentence">句型转换</option>
+          <option value="element">语文要素</option>
+          <option value="classic">古诗文</option>
+          <option value="reading">短文阅读</option>
+          <option value="manual">其他</option>
+        </select>
+      </label>
+    </div>
+    <label class="field mb-2">
+      原题 / 易错词语
+      <textarea id="mmStem" class="textarea" style="min-height:70px" placeholder="输入原题或听写错词"></textarea>
+    </label>
+    <label class="field mb-2">
+      孩子当时作答（可选）
+      <input id="mmUserAns" class="input" placeholder="如：把“慰藉”写成“慰籍”" />
+    </label>
+    <label class="field mb-2">
+      正确答案
+      <input id="mmAnswer" class="input" placeholder="正确答案" />
+    </label>
+    <label class="field mb-2">
+      解析 / 备注
+      <textarea id="mmExplain" class="textarea" style="min-height:66px" placeholder="记下容易踩坑的地方"></textarea>
+    </label>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="saveManualMistake()">加入错题本</button>
+      <button class="btn" onclick="closeModal('addMistakeModal')">取消</button>
+    </div>
+  </div>
+</div>
+
+<div id="variantModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('variantModal')">
+  <div class="modal" style="max-width:680px">
+    <div class="modal-head">
+      <h3>✨ AI 变式再练</h3>
+      <button class="btn btn-sm btn-ghost" onclick="closeModal('variantModal')">✕</button>
+    </div>
+    <div id="variantBody"></div>
+  </div>
+</div>
+
+<div id="toastWrap" class="toast-wrap"></div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   1. DEFAULT VERIFIED DATASET (统编版 四年级下册)
+   ============================================================ */
+const DEFAULT_CATALOG = {
+  version: "统编版四年级下册 · 核对版",
+  updatedAt: "2026-12-31",
+  units: [
+    {
+      id: 1,
+      title: "第一单元",
+      theme: "乡村生活",
+      elements: ["抓住关键语句，初步体会课文表达的思想感情。", "写自己喜爱的某个地方，表达出自己的感受。"],
+      lessons: [
+        { no: "1", title: "古诗词三首（四时田园杂兴·其二十五 / 宿新市徐公店 / 清平乐·村居）", ext: false },
+        { no: "2", title: "乡下人家", ext: false },
+        { no: "3", title: "天窗", ext: false },
+        { no: "4", title: "三月桃花水", ext: true }
+      ],
+      extra: ["口语交际：转述", "习作：我的乐园", "语文园地一 · 日积月累：《卜算子·咏梅》"],
+      words: [
+        { w: "杂兴", py: "zá xìng", c: "《四时田园杂兴》，“兴”读第四声", p: true },
+        { w: "稀疏", py: "xī shū", c: "篱落疏疏，形容稀少" },
+        { w: "篱笆", py: "lí ba", c: "竹子编的围栏，“笆”读轻声" },
+        { w: "蜻蜓", py: "qīng tíng", c: "惟有蜻蜓蛱蝶飞" },
+        { w: "蝴蝶", py: "hú dié", c: "虫字旁，花丛中的昆虫" },
+        { w: "住宿", py: "zhù sù", c: "《宿新市徐公店》，“宿”读 sù", p: true },
+        { w: "茅檐", py: "máo yán", c: "茅草屋的屋檐" },
+        { w: "屋檐", py: "wū yán", c: "屋顶向下伸出的边沿" },
+        { w: "构成", py: "gòu chéng", c: "组合成一道独特的风景" },
+        { w: "装饰", py: "zhuāng shì", c: "装点、修饰" },
+        { w: "顺序", py: "shùn xù", c: "按照先后次序排列" },
+        { w: "独特", py: "dú tè", c: "独有的、特别的" },
+        { w: "照例", py: "zhào lì", c: "按照惯例" },
+        { w: "率领", py: "shuài lǐng", c: "“率”读 shuài，带领的意思", p: true },
+        { w: "踏步", py: "tà bù", c: "原地或大步迈步" },
+        { w: "倘若", py: "tǎng ruò", c: "假如、如果" },
+        { w: "和谐", py: "hé xié", c: "配合得适当和匀称" },
+        { w: "催眠曲", py: "cuī mián qǔ", c: "令人容易入睡的乐曲" },
+        { w: "甜蜜", py: "tián mì", c: "甜美、愉快" },
+        { w: "慰藉", py: "wèi jiè", c: "易错字：安慰，草字头不是竹字头", p: true },
+        { w: "扫荡", py: "sǎo dàng", c: "彻底清除" },
+        { w: "威力", py: "wēi lì", c: "使人敬畏的力量" },
+        { w: "锐利", py: "ruì lì", c: "锋利或目光敏锐" },
+        { w: "闪烁", py: "shǎn shuò", c: "光亮动摇不定" },
+        { w: "奇幻", py: "qí huàn", c: "奇异而虚幻" },
+        { w: "蝙蝠", py: "biān fú", c: "夜间飞行的哺乳动物，注意两个虫字旁", p: true },
+        { w: "猫头鹰", py: "māo tóu yīng", c: "注意“鹰”的结构" },
+        { w: "剥莲蓬", py: "bāo lián peng", c: "“剥”口语读 bāo，剥掉外皮", p: true }
+      ]
+    },
+    {
+      id: 2,
+      title: "第二单元",
+      theme: "科普世界（自然的奥秘，科技的精彩）",
+      elements: ["阅读时能提出不懂的问题，并试着解决。", "展开奇思妙想，写一写自己想发明的东西。"],
+      lessons: [
+        { no: "5", title: "琥珀", ext: false },
+        { no: "6", title: "飞向蓝天的恐龙", ext: false },
+        { no: "7", title: "纳米技术就在我们身边", ext: false },
+        { no: "8", title: "千年梦圆在今朝", ext: true }
+      ],
+      extra: ["口语交际：说新闻", "习作：我的奇思妙想", "语文园地二 · 日积月累：《江畔独步寻花》", "快乐读书吧：《十万个为什么》"],
+      words: [
+        { w: "怒吼", py: "nù hǒu", c: "松涛猛烈地响，像发怒地吼叫" },
+        { w: "松脂", py: "sōng zhī", c: "松树分泌出来的树脂" },
+        { w: "拂拭", py: "fú shì", c: "掸掉或擦掉灰尘" },
+        { w: "美餐", py: "měi cān", c: "美味的一顿饭" },
+        { w: "晌午", py: "shǎng wǔ", c: "正午，“晌”读第三声", p: true },
+        { w: "热辣辣", py: "rè là là", c: "形容非常热" },
+        { w: "淹没", py: "yān mò", c: "大水漫过，“没”读 mò", p: true },
+        { w: "挣扎", py: "zhēng zhá", c: "用力支撑摆脱，“扎”读 zhá", p: true },
+        { w: "成千上万", py: "chéng qiān shàng wàn", c: "形容数量非常多" },
+        { w: "冲刷", py: "chōng shuā", c: "水流冲击洗刷" },
+        { w: "推测", py: "tuī cè", c: "根据已知猜测未知" },
+        { w: "详细", py: "xiáng xì", c: "周密完备" },
+        { w: "迟钝", py: "chí dùn", c: "反应慢，不灵敏" },
+        { w: "凌空", py: "líng kōng", c: "高高地在空中飞翔" },
+        { w: "描绘", py: "miáo huì", c: "描画、描写" },
+        { w: "隧道", py: "suì dào", c: "凿穿山体或地下的通道" },
+        { w: "膨大", py: "péng dà", c: "体积增大" },
+        { w: "前肢", py: "qián zhī", c: "脊椎动物的前腿" },
+        { w: "开辟", py: "kāi pì", c: "开发、开创" },
+        { w: "脱离", py: "tuō lí", c: "离开原来所在的环境" },
+        { w: "拥有", py: "yōng yǒu", c: "持有、具有" },
+        { w: "蔬菜", py: "shū cài", c: "注意两个草字头", p: true },
+        { w: "隐形", py: "yǐn xíng", c: "不显现形状，雷达探测不到" },
+        { w: "健康", py: "jiàn kāng", c: "身体和精神状态良好" },
+        { w: "细胞", py: "xì bāo", c: "生物体的基本组成单位" },
+        { w: "预防", py: "yù fáng", c: "事先防备" },
+        { w: "病灶", py: "bìng zào", c: "发生病变的部位，“灶”读 zào", p: true },
+        { w: "深刻", py: "shēn kè", c: "达到事情本质的" }
+      ]
+    },
+    {
+      id: 3,
+      title: "第三单元",
+      theme: "现代诗歌（用美丽的眼睛看世界）",
+      elements: ["初步了解现代诗的一些特点，体会诗歌表达的情感。", "根据需要收集资料，初步学习整理资料的方法。"],
+      lessons: [
+        { no: "9", title: "短诗三首（繁星七一 / 一三一 / 一五九）", ext: false },
+        { no: "10", title: "绿", ext: false },
+        { no: "11", title: "白桦", ext: false },
+        { no: "12", title: "在天晴了的时候", ext: true }
+      ],
+      extra: ["综合性学习：轻叩诗歌大门（合作编小诗集）", "语文园地三 · 日积月累：关于诗歌的名言"],
+      words: [
+        { w: "繁星", py: "fán xīng", c: "密密麻麻的星星" },
+        { w: "漫灭", py: "màn miè", c: "磨灭、模糊不清" },
+        { w: "藤萝", py: "téng luó", c: "攀援生长的草本植物" },
+        { w: "膝上", py: "xī shàng", c: "母亲的膝盖上，“膝”读 xī", p: true },
+        { w: "波涛", py: "bō tāo", c: "大波浪" },
+        { w: "躲藏", py: "duǒ cáng", c: "隐藏起来" },
+        { w: "墨水瓶", py: "mò shuǐ píng", c: "好像绿色的墨水瓶倒翻了" },
+        { w: "交叉", py: "jiāo chā", c: "静静地交叉在一起" },
+        { w: "指挥", py: "zhǐ huī", c: "好像舞蹈教练在指挥" },
+        { w: "整齐", py: "zhěng qí", c: "有秩序，不凌乱" },
+        { w: "节拍", py: "jié pāi", c: "按着节拍飘动在一起" },
+        { w: "重叠", py: "chóng dié", c: "“重”读 chóng，一层层堆叠", p: true },
+        { w: "白桦", py: "bái huà", c: "“桦”读 huà，不是 huá", p: true },
+        { w: "银霜", py: "yín shuāng", c: "仿佛涂上银霜" },
+        { w: "毛茸茸", py: "máo róng róng", c: "形容细毛丛生、柔软" },
+        { w: "潇洒", py: "xiāo sǎ", c: "自然大方，不呆板" },
+        { w: "花穗", py: "huā suì", c: "串串花穗齐绽" },
+        { w: "朦胧", py: "méng lóng", c: "月光/微光不明的样子" },
+        { w: "寂静", py: "jì jìng", c: "没有声音，很安静" },
+        { w: "朝霞", py: "zhāo xiá", c: "“朝”读 zhāo，清晨的云霞", p: true },
+        { w: "徜徉", py: "cháng yáng", c: "安闲自在地徘徊步行", p: true },
+        { w: "炫耀", py: "xuàn yào", c: "在天晴了的时候，炫耀着新绿" }
+      ]
+    },
+    {
+      id: 4,
+      title: "第四单元",
+      theme: "作家笔下的动物",
+      elements: ["体会作家是如何表达对动物的喜爱之情的。", "写自己喜欢的动物，试着写出特点。"],
+      lessons: [
+        { no: "13", title: "猫", ext: false },
+        { no: "14", title: "母鸡", ext: false },
+        { no: "15", title: "白鹅", ext: false }
+      ],
+      extra: ["习作：我的动物朋友", "语文园地四 · 日积月累：《蜂》（唐·罗隐）"],
+      words: [
+        { w: "无忧无虑", py: "wú yōu wú lǜ", c: "没有任何忧愁和顾虑" },
+        { w: "尽职", py: "jìn zhí", c: "尽心尽力做好本职工作" },
+        { w: "屏息凝视", py: "bǐng xī níng shì", c: "“屏”读 bǐng，抑制呼吸专注地看", p: true },
+        { w: "稿纸", py: "gǎo zhǐ", c: "在稿纸上踩印几朵小梅花" },
+        { w: "解闷", py: "jiě mèn", c: "“闷”读 mèn，消除烦闷", p: true },
+        { w: "遭殃", py: "zāo yāng", c: "遭受灾祸损失" },
+        { w: "枝折花落", py: "zhī shé huā luò", c: "“折”读 shé，断了的意思", p: true },
+        { w: "讨厌", py: "tǎo yàn", c: "我一向讨厌母鸡" },
+        { w: "忠厚", py: "zhōng hòu", c: "忠实厚道" },
+        { w: "警戒", py: "jǐng jiè", c: "警告并戒备" },
+        { w: "可恶", py: "kě wù", c: "“恶”读 wù，令人厌恶", p: true },
+        { w: "成绩", py: "chéng jì", c: "“绩”读 jì（四声）", p: true },
+        { w: "欺侮", py: "qī wǔ", c: "欺负，“侮”读 wǔ" },
+        { w: "凄惨", py: "qī cǎn", c: "凄凉悲惨" },
+        { w: "慈爱", py: "cí ài", c: "慈祥而充满爱意" },
+        { w: "叫嚣", py: "jiào xiāo", c: "大声叫喊吵闹" },
+        { w: "局促", py: "jú cù", c: "拘谨不自然，局促不安" },
+        { w: "奢侈", py: "shē chǐ", c: "挥霍浪费，过分追求享受" },
+        { w: "一丝不苟", py: "yī sī bù gǒu", c: "形容办事非常认真" },
+        { w: "譬如", py: "pì rú", c: "比如，“譬”读 pì", p: true },
+        { w: "侍候", py: "shì hòu", c: "在旁边照料服务" },
+        { w: "敏捷", py: "mǐn jié", c: "迅速而灵敏" },
+        { w: "供养", py: "gōng yǎng", c: "“供”读 gōng，供给需要", p: true },
+        { w: "从容不迫", py: "cóng róng bù pò", c: "不慌不忙，镇定沉着" }
+      ]
+    },
+    {
+      id: 5,
+      title: "第五单元（习作单元）",
+      theme: "按游览的顺序写景物",
+      elements: ["了解课文按一定顺序写景物的方法。", "学习按游览的顺序写景物。"],
+      lessons: [
+        { no: "16", title: "海上日出", ext: false },
+        { no: "17", title: "记金华的双龙洞", ext: false }
+      ],
+      extra: ["习作例文：《颐和园》《七月的天山》", "习作：《游______》", "注：本单元为习作单元，无语文园地/日积月累"],
+      words: [
+        { w: "清静", py: "qīng jìng", c: "环境安静不吵闹" },
+        { w: "扩大", py: "kuò dà", c: "使范围变大" },
+        { w: "范围", py: "fàn wéi", c: "周围界限" },
+        { w: "努力", py: "nǔ lì", c: "尽量使出力量" },
+        { w: "刹那", py: "chà nà", c: "极短的一瞬间，“刹”读 chà", p: true },
+        { w: "夺目", py: "duó mù", c: "光彩耀眼" },
+        { w: "分辨", py: "fēn biàn", c: "区分辨别" },
+        { w: "灿烂", py: "càn làn", c: "光彩鲜明耀眼" },
+        { w: "镶嵌", py: "xiāng qiàn", c: "给黑云镶了一道发光的金边" },
+        { w: "重荷", py: "zhòng hè", c: "“荷”读 hè，负荷/负担", p: true },
+        { w: "浙江", py: "zhè jiāng", c: "省份名称，金华所在省" },
+        { w: "杜鹃", py: "dù juān", c: "山坡上盛开的杜鹃花" },
+        { w: "聚集", py: "jù jí", c: "集合、凑在一起" },
+        { w: "拥挤", py: "yōng jǐ", c: "人或物挤在一起" },
+        { w: "昏暗", py: "hūn àn", c: "光线不足，暗淡" },
+        { w: "挤压", py: "jǐ yā", c: "从两侧向中间压" },
+        { w: "额角", py: "é jiǎo", c: "前额的两侧" },
+        { w: "石钟乳", py: "shí zhōng rǔ", c: "溶洞顶部向下垂的石头" },
+        { w: "石笋", py: "shí sǔn", c: "溶洞底部向上长的石头" },
+        { w: "蜿蜒", py: "wān yán", c: "像蛇一样曲折延伸" },
+        { w: "观赏", py: "guān shǎng", c: "观看欣赏" },
+        { w: "源头", py: "yuán tóu", c: "水流开始的地方" }
+      ]
+    },
+    {
+      id: 6,
+      title: "第六单元",
+      theme: "成长的故事",
+      elements: ["学习怎样把握长文章的主要内容。", "按一定顺序把事情的过程写清楚。"],
+      lessons: [
+        { no: "18", title: "小英雄雨来（节选）", ext: false },
+        { no: "19", title: "我们家的男子汉", ext: true },
+        { no: "20", title: "芦花鞋", ext: true }
+      ],
+      extra: ["口语交际：朋友相处的秘诀", "习作：我学会了______", "语文园地六 · 日积月累：《独坐敬亭山》（唐·李白）"],
+      words: [
+        { w: "晋察冀", py: "jìn chá jì", c: "抗日根据地简称，“冀”读 jì", p: true },
+        { w: "火炕", py: "huǒ kàng", c: "北方用砖土砌成的能生火取暖的床" },
+        { w: "铅笔", py: "qiān bǐ", c: "写字画画的文具" },
+        { w: "枪栓", py: "qiāng shuān", c: "步枪机件，木字旁", p: true },
+        { w: "胳膊", py: "gē bo", c: "“膊”在口语中读轻声" },
+        { w: "劫难", py: "jié nàn", c: "灾难" },
+        { w: "柜板", py: "guì bǎn", c: "柜子的木板" },
+        { w: "丝绸", py: "sī chóu", c: "光滑柔软的织物" },
+        { w: "扒开", py: "bā kāi", c: "“扒”读 bā，拨开、揭开", p: true },
+        { w: "敌人", py: "dí rén", c: "敌对的人" },
+        { w: "趁机", py: "chèn jī", c: "利用机会" },
+        { w: "慌忙", py: "huāng máng", c: "急忙、慌张" },
+        { w: "倔强", py: "jué jiàng", c: "性格刚强不屈，“强”读 jiàng", p: true },
+        { w: "嘱咐", py: "zhǔ fù", c: "叮嘱、交代" },
+        { w: "沮丧", py: "jǔ sàng", c: "灰心失望" },
+        { w: "一声不吭", py: "yī shēng bù kēng", c: "“吭”读 kēng，一言不发", p: true },
+        { w: "轮廓", py: "lún kuò", c: "物体的外缘线条" },
+        { w: "祈求", py: "qí qiú", c: "恳切地希望" },
+        { w: "雪橇", py: "xuě qiāo", c: "雪地滑行工具" },
+        { w: "遗忘", py: "yí wàng", c: "忘记" }
+      ]
+    },
+    {
+      id: 7,
+      title: "第七单元",
+      theme: "人物品质（精神之光）",
+      elements: ["从人物的语言、动作等描写中感受人物的品质。", "学习从多个方面写出人物的特点。"],
+      lessons: [
+        { no: "21", title: "古诗三首（芙蓉楼送辛渐 / 塞下曲 / 墨梅）", ext: false },
+        { no: "22", title: "文言文二则（囊萤夜读 / 铁杵成针）", ext: false },
+        { no: "23", title: "“诺曼底号”遇难记", ext: false },
+        { no: "24", title: "黄继光", ext: true }
+      ],
+      extra: ["口语交际：自我介绍", "习作：我的“自画像”", "语文园地七 · 日积月累：自强不息名言"],
+      words: [
+        { w: "芙蓉楼", py: "fú róng lóu", c: "王昌龄送别友人的地方" },
+        { w: "单于", py: "chán yú", c: "《塞下曲》，“单于”读 chán yú", p: true },
+        { w: "遁逃", py: "dùn táo", c: "逃跑、逃走" },
+        { w: "洗砚池", py: "xǐ yàn chí", c: "“砚”石字旁，墨梅典故" },
+        { w: "乾坤", py: "qián kūn", c: "天地之间，“乾”读 qián", p: true },
+        { w: "囊萤", py: "náng yíng", c: "用白绢口袋装萤火虫" },
+        { w: "恭勤", py: "gōng qín", c: "肃敬勤勉" },
+        { w: "铁杵", py: "tiě chǔ", c: "捣米或捣衣的铁棒" },
+        { w: "卒业", py: "zú yè", c: "完成学业，“卒”是完成" },
+        { w: "剖开", py: "pōu kāi", c: "“剖”读 pōu（一声），切开", p: true },
+        { w: "窟窿", py: "kū long", c: "孔洞，“窿”读轻声", p: true },
+        { w: "混乱", py: "hùn luàn", c: "没有条理和秩序" },
+        { w: "维持", py: "wéi chí", c: "使继续保持下去" },
+        { w: "秩序", py: "zhì xù", c: "有条理、不混乱的情况" },
+        { w: "岗位", py: "gǎng wèi", c: "工作的位置" },
+        { w: "主宰", py: "zhǔ zǎi", c: "支配、决定" },
+        { w: "调遣", py: "diào qiǎn", c: "“调”读 diào，调动派遣", p: true },
+        { w: "践行", py: "jiàn xíng", c: "实行、履行诺言" },
+        { w: "惊慌失措", py: "jīng huāng shī cuò", c: "吓得慌了神，不知怎么办" },
+        { w: "穿梭", py: "chuān suō", c: "像织布梭子一样来回穿行" },
+        { w: "屡次", py: "lǚ cì", c: "一次又一次" },
+        { w: "摧毁", py: "cuī huǐ", c: "用强大力量毁坏" },
+        { w: "胸膛", py: "xiōng táng", c: "胸部前面" },
+        { w: "晕倒", py: "yūn dǎo", c: "“晕”读 yūn，昏倒", p: true }
+      ]
+    },
+    {
+      id: 8,
+      title: "第八单元",
+      theme: "奇妙的童话",
+      elements: ["感受童话的奇妙，体会人物真善美的形象。", "按自己的想法新编故事。"],
+      lessons: [
+        { no: "25", title: "宝葫芦的秘密（节选）", ext: false },
+        { no: "26", title: "巨人的花园", ext: false },
+        { no: "27", title: "海的女儿", ext: true }
+      ],
+      extra: ["习作：故事新编", "语文园地八 · 日积月累：勤学名言"],
+      words: [
+        { w: "介绍", py: "jiè shào", c: "把人或事物情况告诉别人" },
+        { w: "声明", py: "shēng míng", c: "公开表示态度或说明真相" },
+        { w: "妖怪", py: "yāo guài", c: "神话童话里的怪物" },
+        { w: "规矩", py: "guī ju", c: "一定的标准、法则，“矩”轻声", p: true },
+        { w: "劈面", py: "pī miàn", c: "“劈”读 pī，迎面而来", p: true },
+        { w: "幸福", py: "xìng fú", c: "生活境遇称心如意" },
+        { w: "向日葵", py: "xiàng rì kuí", c: "草字头，花朵向着太阳" },
+        { w: "瘦弱", py: "shòu ruò", c: "又瘦又弱" },
+        { w: "乖巧", py: "guāi qiǎo", c: "听话、灵巧" },
+        { w: "撵走", py: "niǎn zǒu", c: "驱逐、赶走" },
+        { w: "允许", py: "yǔn xǔ", c: "许可、同意" },
+        { w: "砌墙", py: "qì qiáng", c: "“砌”读 qì，用砖石垒墙", p: true },
+        { w: "禁止", py: "jìn zhǐ", c: "“禁”读 jìn，不许可", p: true },
+        { w: "惩罚", py: "chéng fá", c: "“惩”读 chéng（二声），处罚", p: true },
+        { w: "踪迹", py: "zōng jì", c: "行动留下的痕迹" },
+        { w: "呼啸", py: "hū xiào", c: "风声发出高而长的响声" },
+        { w: "自私", py: "zì sī", c: "只顾自己利益" },
+        { w: "脸颊", py: "liǎn jiá", c: "“颊”读 jiá，面部的两侧", p: true },
+        { w: "拆除", py: "chāi chú", c: "把建筑物等拆掉" },
+        { w: "覆盖", py: "fù gài", c: "遮盖在上面" },
+        { w: "海藻", py: "hǎi zǎo", c: "海洋里的植物" },
+        { w: "叹息", py: "tàn xī", c: "因感慨而叹气" }
+      ]
+    }
+  ],
+  classics: [
+    {
+      id: "c1_sishi",
+      unitId: 1,
+      kind: "古诗",
+      title: "四时田园杂兴（其二十五）",
+      author: "〔宋〕范成大",
+      lines: [
+        "梅子金黄杏子肥，",
+        "麦花雪白菜花稀。",
+        "日长篱落无人过，",
+        "惟有蜻蜓蛱蝶飞。"
+      ],
+      notes: "【杂兴】随兴而写的诗。【肥】果肉肥厚。【稀】稀疏。【篱落】篱笆。【惟有】只有。【蛱蝶】蝴蝶的一种。",
+      meaning: "初夏时节，梅子变得金黄，杏子圆润肥硕，麦花洁白如雪，油菜花已经稀疏。白天越来越长，篱笆边没有人经过，只有蜻蜓和蝴蝶在空中飞舞。"
+    },
+    {
+      id: "c1_suxinshi",
+      unitId: 1,
+      kind: "古诗",
+      title: "宿新市徐公店",
+      author: "〔宋〕杨万里",
+      lines: [
+        "篱落疏疏一径深，",
+        "树头花落未成阴。",
+        "儿童急走追黄蝶，",
+        "飞入菜花无处寻。"
+      ],
+      notes: "【疏疏】稀疏。【径】小路。【阴】树荫。【急走】快跑（注意古今异义，“走”指跑）。",
+      meaning: "稀疏的篱笆旁，一条小路伸向远方；树上的花朵已经落了，新叶还没长成浓荫。几个孩子飞快地奔跑追逐着黄色蝴蝶，蝴蝶飞进金黄的油菜花丛里，再也找不到了。"
+    },
+    {
+      id: "c1_qingping",
+      unitId: 1,
+      kind: "宋词",
+      title: "清平乐·村居",
+      author: "〔宋〕辛弃疾",
+      lines: [
+        "茅檐低小，溪上青青草。",
+        "醉里吴音相媚好，白发谁家翁媪？",
+        "大儿锄豆溪东，中儿正织鸡笼。",
+        "最喜小儿亡赖，溪头卧剥莲蓬。"
+      ],
+      notes: "【清平乐】词牌名，“乐”读 yuè。【吴音】吴地方言。【相媚好】互相逗趣取乐。【翁媪】老翁和老妇。【亡赖】通“无赖”，这里形容孩子顽皮淘气。",
+      meaning: "低矮的茅草屋坐落在小溪旁，溪边长满青青的小草。醉意中用软糯的吴地方言互相逗趣，是谁家的白发老夫妻？大儿子在溪东豆地里锄草，二儿子正忙着编鸡笼，最让人喜爱的是顽皮的小儿子，趴在溪头剥莲蓬呢。"
+    },
+    {
+      id: "c1_busuanzi",
+      unitId: 1,
+      kind: "日积月累",
+      title: "卜算子·咏梅",
+      author: "毛泽东（语文园地一）",
+      lines: [
+        "风雨送春归，飞雪迎春到。",
+        "已是悬崖百丈冰，犹有花枝俏。",
+        "俏也不争春，只把春来报。",
+        "待到山花烂漫时，她在丛中笑。"
+      ],
+      notes: "【犹】还，仍然。【俏】俊俏美好。【烂漫】颜色鲜明美丽，盛开的样子。",
+      meaning: "歌颂梅花不畏严寒、谦逊无私、乐观坚强的品格。"
+    },
+    {
+      id: "c2_jiangpan",
+      unitId: 2,
+      kind: "日积月累",
+      title: "江畔独步寻花（其五）",
+      author: "〔唐〕杜甫（语文园地二）",
+      lines: [
+        "黄师塔前江水东，",
+        "春光懒困倚微风。",
+        "桃花一簇开无主，",
+        "可爱深红爱浅红？"
+      ],
+      notes: "【黄师塔】姓黄的和尚的墓塔。【懒困】春日暖洋洋让人犯困。【一簇】一丛。【无主】无人照看、自由盛开。",
+      meaning: "黄师塔前的江水向东流去，温暖的春光让人觉得慵懒，我倚着微风小憩。一丛野桃花开得正艳，到底是爱深红的，还是爱浅红的呢？"
+    },
+    {
+      id: "c3_quotes",
+      unitId: 3,
+      kind: "日积月累",
+      title: "关于诗歌的名言",
+      author: "语文园地三",
+      prose: false,
+      lines: [
+        "诗和音乐一样，生命全在节奏。——朱光潜",
+        "诗是人类向未来寄发的信息，诗给人类以朝向理想的勇气。——艾青",
+        "诗是强烈感情的自然流露，它源于宁静中回忆起来的情感。——〔英国〕华兹华斯"
+      ],
+      notes: "重点体会现代诗“节奏感、想象与情感真挚”的三大特点，常用于第三单元填空题。",
+      meaning: "三句名言分别从音乐节奏、理想勇气、真挚情感三个角度揭示诗歌的本质。"
+    },
+    {
+      id: "c4_feng",
+      unitId: 4,
+      kind: "日积月累",
+      title: "蜂",
+      author: "〔唐〕罗隐（语文园地四）",
+      lines: [
+        "不论平地与山尖，",
+        "无限风光尽被占。",
+        "采得百花成蜜后，",
+        "为谁辛苦为谁甜？"
+      ],
+      notes: "【不论】不管。【尽被占】全都被占有。【为谁】究竟为了谁。",
+      meaning: "赞美蜜蜂辛勤劳作、无私奉献的精神，也表达了对劳动者的同情与敬意。"
+    },
+    {
+      id: "c6_duzuo",
+      unitId: 6,
+      kind: "日积月累",
+      title: "独坐敬亭山",
+      author: "〔唐〕李白（语文园地六）",
+      lines: [
+        "众鸟高飞尽，",
+        "孤云独去闲。",
+        "相看两不厌，",
+        "只有敬亭山。"
+      ],
+      notes: "【尽】没有了。【闲】悠闲自在。【两不厌】彼此都看不够。",
+      meaning: "群鸟高飞远去，孤云悠闲飘走；只有我和眼前的敬亭山互相凝望，彼此怎么也看不够。表达了诗人孤独而又与自然相知的情感。"
+    },
+    {
+      id: "c7_furong",
+      unitId: 7,
+      kind: "古诗",
+      title: "芙蓉楼送辛渐",
+      author: "〔唐〕王昌龄",
+      lines: [
+        "寒雨连江夜入吴，",
+        "平明送客楚山孤。",
+        "洛阳亲友如相问，",
+        "一片冰心在玉壶。"
+      ],
+      notes: "【平明】天刚亮。【楚山】楚地的山。【冰心】像冰一样晶莹纯洁的心。【玉壶】比喻纯洁高尚的品格。",
+      meaning: "冷雨连江，清晨送别友人，孤山静立。如果洛阳的亲友问起我的近况，请告诉他们：我的心就像玉壶里的冰块一样晶莹纯洁。"
+    },
+    {
+      id: "c7_saixia",
+      unitId: 7,
+      kind: "古诗",
+      title: "塞下曲",
+      author: "〔唐〕卢纶",
+      lines: [
+        "月黑雁飞高，",
+        "单于夜遁逃。",
+        "欲将轻骑逐，",
+        "大雪满弓刀。"
+      ],
+      notes: "【单于】chán yú，匈奴/敌军首领。【遁逃】逃跑。【欲将】想要率领。【轻骑】轻装快速的骑兵。",
+      meaning: "月黑风高，受惊的大雁高飞，敌军首领趁夜逃跑。将军正要率领轻骑兵追击，纷纷大雪已经落满了弓和刀。"
+    },
+    {
+      id: "c7_momei",
+      unitId: 7,
+      kind: "古诗",
+      title: "墨梅",
+      author: "〔元〕王冕",
+      lines: [
+        "我家洗砚池头树，",
+        "朵朵花开淡墨痕。",
+        "不要人夸颜色好，",
+        "只留清气满乾坤。"
+      ],
+      notes: "【洗砚池】洗笔砚的池子。【淡墨痕】淡淡墨色的花朵。【清气】清香之气，喻高洁品格。【乾坤】天地间。",
+      meaning: "我家洗砚池边的一棵梅树，朵朵梅花都带着淡淡的墨色。它不需要别人夸赞颜色好看，只愿把清香之气留在天地之间。"
+    },
+    {
+      id: "c7_nangying",
+      unitId: 7,
+      kind: "文言文",
+      title: "囊萤夜读",
+      author: "《晋书·车胤传》",
+      prose: true,
+      lines: [
+        "胤恭勤不倦，博学多通。",
+        "家贫不常得油，夏月则练囊盛数十萤火以照书，以夜继日焉。"
+      ],
+      notes: "【胤】车胤。【恭勤】肃敬勤勉。【博学多通】学识渊博，通晓许多学问。【练囊】白色薄绢做的口袋。【盛】chéng，装。【以夜继日】用夜晚接着白天，昼夜不停。",
+      meaning: "车胤勤勉不懈、学识渊博。因家境贫寒买不起灯油，夏天的夜晚就用白色薄绢袋装几十只萤火虫来照着书本，夜以继日地读书。"
+    },
+    {
+      id: "c7_tiechu",
+      unitId: 7,
+      kind: "文言文",
+      title: "铁杵成针",
+      author: "〔宋〕祝穆《方舆胜览》",
+      prose: true,
+      lines: [
+        "磨针溪，在象耳山下。",
+        "世传李太白读书山中，未成，弃去。",
+        "过是溪，逢老媪方磨铁杵。",
+        "问之，曰：“欲作针。”",
+        "太白感其意，还卒业。"
+      ],
+      notes: "【弃去】放弃离开。【是】这。【老媪】lǎo ǎo，老妇人。【方】正在。【铁杵】铁棒。【感其意】被她的意志感动。【还卒业】回去完成了学业。",
+      meaning: "世传李白在山中读书没完成就放弃离开了。路过磨针溪时，遇见一位老妇人正在磨铁棒，问她做什么，她说想磨成针。李白被她的毅力感动，回去完成了学业。"
+    },
+    {
+      id: "c7_quotes",
+      unitId: 7,
+      kind: "日积月累",
+      title: "自强不息名言",
+      author: "语文园地七",
+      lines: [
+        "天行健，君子以自强不息。——《周易》",
+        "胜人者有力，自胜者强。——《老子》",
+        "不怨天，不尤人。——《论语》",
+        "生于忧患而死于安乐。——《孟子》"
+      ],
+      notes: "【自强不息】自己努力向上，永不懈怠。【尤】怨恨、责怪。",
+      meaning: "激励人们自立自强、克服自我弱点、居安思危。"
+    },
+    {
+      id: "c8_quotes",
+      unitId: 8,
+      kind: "日积月累",
+      title: "勤学名言",
+      author: "语文园地八",
+      lines: [
+        "少年不知勤学苦，老来方知读书迟。",
+        "一日读书一日功，一日不读十日空。",
+        "学习不怕根底浅，只要迈步总不迟。",
+        "书山有路勤为径，学海无涯苦作舟。"
+      ],
+      notes: "【方】才。【径】小路。【无涯】没有边际。",
+      meaning: "四句名言均劝勉珍惜少年时光、坚持每天勤奋读书。"
+    }
+  ]
+};
+
+const TYPE_LABELS = {
+  dictation: "听写错词",
+  polyphone: "字词/多音字",
+  error_fix: "病句修改",
+  sentence: "句型转换",
+  element: "语文要素",
+  classic: "古诗文",
+  reading: "短文阅读",
+  writing: "习作升格",
+  manual: "手动录入"
+};
+
+const EBBINGHAUS_DAYS = [1, 2, 4, 7, 15];
+const STORAGE_PREFIX = "yuwen4b_v1_";
+
+/* ============================================================
+   2. STATE & STORAGE
+   ============================================================ */
+function loadJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(STORAGE_PREFIX + key);
+    if (!raw) return fallback;
+    return JSON.parse(raw);
+  } catch (e) {
+    console.warn("Read storage failed:", key, e);
+    return fallback;
+  }
+}
+function saveJson(key, val) {
+  try {
+    localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(val));
+    return true;
+  } catch (e) {
+    toast("本地存储空间不足或被禁用，请及时导出备份！");
+    return false;
+  }
+}
+
+const state = {
+  catalog: loadJson("catalog", null) || JSON.parse(JSON.stringify(DEFAULT_CATALOG)),
+  settings: Object.assign({
+    baseUrl: "https://open.bigmodel.cn/api/paas/v4",
+    model: "glm-4.7-flash",
+    apiKey: "",
+    thinkingMode: "disabled",
+    useJsonMode: true,
+    workerProxy: false,
+    voiceName: "",
+    parentPin: "",
+    parentLocked: false
+  }, loadJson("settings", {})),
+  customLists: loadJson("customLists", []), // [{id, name, words:[{w,c}]}]
+  mistakes: loadJson("mistakes", []),
+  lastBackupAt: loadJson("lastBackupAt", null),
+
+  // Runtime UI state
+  activeUnitKey: "u1", // u1..u8 or c_<id>
+  selectedWordIdx: new Set(),
+  dictSession: null, // {items, index, paused, peeking, timer, grades:[]}
+  activeClassicId: "c1_sishi",
+  classicClozeMode: false,
+  currentQuiz: null, // {title, type, unitId, items:[], rawText:""}
+  mistakeFilter: "due",
+  activeAbort: null,
+  aiQueueBusy: false,
+  voices: []
+};
+
+/* ============================================================
+   3. HELPERS
+   ============================================================ */
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+
+function toast(msg, ms = 2400) {
+  const wrap = document.getElementById("toastWrap");
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 220); }, ms);
+}
+
+function copyText(text, msg = "已复制") {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => toast(msg)).catch(() => fallbackCopy(text, msg));
+  } else {
+    fallbackCopy(text, msg);
+  }
+}
+function fallbackCopy(text, msg) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); toast(msg); } catch { toast("复制失败，请手动选中"); }
+  ta.remove();
+}
+
+function daysSince(ts) {
+  if (!ts) return Infinity;
+  return Math.floor((Date.now() - ts) / 86400000);
+}
+
+function formatDate(ts) {
+  if (!ts) return "从未备份";
+  const d = new Date(ts);
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+
+function isDue(m) {
+  if (m.mastered) return false;
+  return (m.nextReviewAt || 0) <= Date.now();
+}
+
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+/* ============================================================
+   4. NAVIGATION & HEADER STATUS
+   ============================================================ */
+function switchTab(tab) {
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
+  if (tab === "mistakes") renderMistakes();
+  if (tab === "print") renderPrintSheet();
+  if (tab === "practice") refreshPracticeState();
+  if (tab === "settings") renderSettingsUI();
+}
+
+function refreshHeaderBadges() {
+  const dueCount = state.mistakes.filter(isDue).length;
+  const dueBadge = document.getElementById("dueBadge");
+  dueBadge.style.display = dueCount > 0 ? "inline-block" : "none";
+  dueBadge.textContent = dueCount;
+
+  const pill = document.getElementById("backupPill");
+  const d = daysSince(state.lastBackupAt);
+  if (state.mistakes.length === 0 && !state.lastBackupAt) {
+    pill.className = "status-pill";
+    pill.textContent = "💾 备份";
+  } else if (d === Infinity || d >= 7) {
+    pill.className = "status-pill warn";
+    pill.textContent = d === Infinity ? "⚠️ 未备份" : `⚠️ ${d}天未备份`;
+  } else {
+    pill.className = "status-pill ok";
+    pill.textContent = `✓ 已备份`;
+  }
+
+  const aiPill = document.getElementById("aiQueuePill");
+  if (state.aiQueueBusy) {
+    aiPill.className = "status-pill busy";
+    aiPill.textContent = "⏳ AI 生成中";
+  } else if (hasUsableApi()) {
+    aiPill.className = "status-pill ok";
+    aiPill.textContent = "AI 已就绪";
+  } else {
+    aiPill.className = "status-pill";
+    aiPill.textContent = "离线模式";
+  }
+}
+
+function hasUsableApi() {
+  return Boolean(state.settings.baseUrl && state.settings.model && (state.settings.apiKey || state.settings.workerProxy));
+}
+
+/* ============================================================
+   5. SPEECH SYNTHESIS (WITH CONTEXT & VOICE CHECK)
+   ============================================================ */
+function loadVoices() {
+  if (!("speechSynthesis" in window)) return;
+  const vs = window.speechSynthesis.getVoices() || [];
+  // Prefer Chinese voices first
+  state.voices = vs.slice().sort((a, b) => {
+    const az = /^zh/i.test(a.lang) ? 0 : 1;
+    const bz = /^zh/i.test(b.lang) ? 0 : 1;
+    return az - bz || a.name.localeCompare(b.name);
+  });
+  populateVoiceSelect();
+  updateVoiceWarning();
+}
+
+function populateVoiceSelect() {
+  const sel = document.getElementById("cfgVoice");
+  if (!sel) return;
+  sel.innerHTML = `<option value="">自动选择中文音色</option>` +
+    state.voices.map(v => `<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("");
+  sel.value = state.settings.voiceName || "";
+}
+
+function getBestChineseVoice() {
+  if (!state.voices.length && "speechSynthesis" in window) {
+    state.voices = window.speechSynthesis.getVoices() || [];
+  }
+  if (state.settings.voiceName) {
+    const found = state.voices.find(v => v.name === state.settings.voiceName);
+    if (found) return found;
+  }
+  return state.voices.find(v => /^zh[-_]CN/i.test(v.lang))
+    || state.voices.find(v => /^zh/i.test(v.lang))
+    || null;
+}
+
+function updateVoiceWarning() {
+  const box = document.getElementById("voiceWarnBox");
+  if (!box) return;
+  if (!("speechSynthesis" in window)) {
+    box.innerHTML = `<div class="notice warn" style="margin:0"><span>⚠️</span><div>当前浏览器不支持内置语音合成，建议换用 Chrome / Edge / Safari，或直接用 A4 打印听写纸由家长领读。</div></div>`;
+    return;
+  }
+  const zh = getBestChineseVoice();
+  if (!zh && state.voices.length > 0) {
+    box.innerHTML = `<div class="notice warn" style="margin:0"><span>⚠️</span><div>未检测到中文语音包，听写可能读音异常。建议勾选“播报语境提示”，或在系统设置中安装中文语音。</div></div>`;
+  } else {
+    box.innerHTML = "";
+  }
+}
+
+function speakText(text, rate = 0.88) {
+  return new Promise(resolve => {
+    if (!("speechSynthesis" in window)) return resolve();
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = getBestChineseVoice();
+    if (v) u.voice = v;
+    u.lang = v ? v.lang : "zh-CN";
+    u.rate = Number(rate) || 0.88;
+    u.onend = () => resolve();
+    u.onerror = () => resolve();
+    window.speechSynthesis.speak(u);
+  });
+}
+
+function testSpeechSample() {
+  const rate = Number(document.getElementById("dictRate")?.value || 0.88);
+  speakText("慰藉。安慰、抚慰的慰藉。请注意多音字和易错字。", rate);
+  toast("正在播报试听样例…");
+}
+
+/* ============================================================
+   6. TAB 1: DIRECTORY & DICTATION
+   ============================================================ */
+function getCurrentUnitObj() {
+  if (state.activeUnitKey.startsWith("u")) {
+    const id = Number(state.activeUnitKey.slice(1));
+    return state.catalog.units.find(u => u.id === id) || state.catalog.units[0];
+  }
+  return null;
+}
+
+function getCurrentWordList() {
+  if (state.activeUnitKey.startsWith("u")) {
+    return getCurrentUnitObj()?.words || [];
+  }
+  const cl = state.customLists.find(x => "c_" + x.id === state.activeUnitKey);
+  return cl ? cl.words : [];
+}
+
+function renderDictUnitChips() {
+  const row = document.getElementById("dictUnitChips");
+  const uChips = state.catalog.units.map(u =>
+    `<button class="chip ${state.activeUnitKey === "u" + u.id ? "active" : ""}" onclick="selectDictUnit('u${u.id}')">${esc(u.title)}</button>`
+  ).join("");
+  const cChips = state.customLists.map(cl =>
+    `<button class="chip ${state.activeUnitKey === "c_" + cl.id ? "active" : ""}" onclick="selectDictUnit('c_${esc(cl.id)}')">📝 ${esc(cl.name)}</button>`
+  ).join("");
+  row.innerHTML = uChips + cChips;
+}
+
+function selectDictUnit(key, resetSel = true) {
+  state.activeUnitKey = key;
+  if (resetSel) {
+    const ws = getCurrentWordList();
+    state.selectedWordIdx = new Set(ws.map((_, i) => i));
+  }
+  renderDictUnitChips();
+  renderUnitHero();
+  renderWordGrid();
+}
+
+function renderUnitHero() {
+  const box = document.getElementById("unitHeroContainer");
+  const u = getCurrentUnitObj();
+  if (!u) {
+    const cl = state.customLists.find(x => "c_" + x.id === state.activeUnitKey);
+    box.innerHTML = cl ? `
+      <div class="unit-hero">
+        <h2>📝 自定义词表：${esc(cl.name)} <span class="tag green">${cl.words.length} 词</span></h2>
+        <div class="btn-group mt-1">
+          <button class="btn btn-sm" onclick="openCustomWordsModal('${esc(cl.id)}')">✏️ 编辑此词表</button>
+          <button class="btn btn-sm btn-coral" onclick="deleteCustomList('${esc(cl.id)}')">删除</button>
+        </div>
+      </div>` : "";
+    return;
+  }
+  const hasClassic = state.catalog.classics.find(c => c.unitId === u.id);
+  box.innerHTML = `
+    <div class="unit-hero">
+      <div class="flex-between">
+        <h2>${esc(u.title)} · ${esc(u.theme)}</h2>
+        <div class="btn-group">
+          <button class="btn btn-sm btn-soft" onclick="jumpToPractice(${u.id})">✨ 本单元出题</button>
+          ${hasClassic ? `<button class="btn btn-sm" onclick="jumpToClassic('${esc(hasClassic.id)}')">📜 背古诗文</button>` : ""}
+        </div>
+      </div>
+      <div class="small" style="margin-top:4px"><strong>语文要素：</strong>${u.elements.map(esc).join(" ｜ ")}</div>
+      <div class="lesson-list">
+        ${u.lessons.map(l => `<span class="lesson-pill ${l.ext ? "ext" : ""}">${esc(l.no)}${l.ext ? "*" : ""}. ${esc(l.title)}</span>`).join("")}
+      </div>
+      <div class="small muted">${u.extra.map(esc).join(" ｜ ")}</div>
+    </div>
+  `;
+}
+
+function renderWordGrid() {
+  const ws = getCurrentWordList();
+  const grid = document.getElementById("wordGrid");
+  document.getElementById("wordCountInfo").textContent = `已选 ${state.selectedWordIdx.size} / ${ws.length} 词`;
+  if (!ws.length) {
+    grid.innerHTML = `<div class="muted small">当前词表为空，请点击上方“管理自定义词表”添加。</div>`;
+    return;
+  }
+  grid.innerHTML = ws.map((item, i) => {
+    const sel = state.selectedWordIdx.has(i);
+    return `<div class="word-item ${sel ? "selected" : ""}" onclick="toggleWord(${i})">
+      <div class="w-main">
+        <span>${esc(item.w)}</span>
+        ${item.p ? `<span class="tag amber" style="padding:1px 5px;font-size:10.5px">易错</span>` : ""}
+      </div>
+      ${item.py ? `<div class="w-py">${esc(item.py)}</div>` : ""}
+      ${item.c ? `<div class="w-ctx">${esc(item.c)}</div>` : ""}
+    </div>`;
+  }).join("");
+}
+
+function toggleWord(i) {
+  if (state.selectedWordIdx.has(i)) state.selectedWordIdx.delete(i);
+  else state.selectedWordIdx.add(i);
+  renderWordGrid();
+}
+function selectAllWords(all) {
+  const ws = getCurrentWordList();
+  state.selectedWordIdx = all ? new Set(ws.map((_, i) => i)) : new Set();
+  renderWordGrid();
+}
+function selectPolyWords() {
+  const ws = getCurrentWordList();
+  state.selectedWordIdx = new Set();
+  ws.forEach((w, i) => { if (w.p) state.selectedWordIdx.add(i); });
+  if (state.selectedWordIdx.size === 0) toast("本词表未标记易错词，已保留原选择");
+  renderWordGrid();
+}
+
+/* Dictation Player */
+function startDictation() {
+  const ws = getCurrentWordList().filter((_, i) => state.selectedWordIdx.has(i));
+  if (!ws.length) return toast("请至少选择 1 个词语！");
+  const items = ws.slice();
+  if (document.getElementById("dictShuffle").checked) {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+  }
+  state.dictSession = {
+    items,
+    index: 0,
+    paused: false,
+    peeking: false,
+    runToken: 0,
+    timer: null,
+    grades: items.map(() => true) // default right; kid ticks wrong
+  };
+  document.getElementById("dictPrepCard").style.display = "none";
+  document.getElementById("dictGradeCard").style.display = "none";
+  document.getElementById("dictStageCard").style.display = "block";
+  playCurrentDictWord();
+}
+
+function stopDictTimers() {
+  if (state.dictSession?.timer) {
+    clearInterval(state.dictSession.timer);
+    state.dictSession.timer = null;
+  }
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+async function playCurrentDictWord() {
+  const s = state.dictSession;
+  if (!s) return;
+  stopDictTimers();
+  const token = ++s.runToken;
+  const item = s.items[s.index];
+  const mask = document.getElementById("dictMask").checked && !s.peeking;
+  const useCtx = document.getElementById("dictUseCtx").checked;
+  const repeat = Number(document.getElementById("dictRepeat").value) || 2;
+  const pauseSec = Number(document.getElementById("dictPause").value) || 5;
+  const rate = Number(document.getElementById("dictRate").value) || 0.88;
+
+  document.getElementById("dictProgressText").textContent = `第 ${s.index + 1} / ${s.items.length} 词`;
+  document.getElementById("dictProgressBar").style.width = `${((s.index) / s.items.length) * 100}%`;
+  const wEl = document.getElementById("dictDisplayWord");
+  wEl.textContent = mask ? "□".repeat(item.w.length) : item.w;
+  wEl.classList.toggle("masked", mask);
+  document.getElementById("dictDisplayCtx").textContent = useCtx && item.c ? `提示：${item.c}` : "请认真听写…";
+  document.getElementById("dictCountdownText").textContent = s.paused ? "已暂停" : "正在播报…";
+  document.getElementById("dictPeekBtn").textContent = s.peeking ? "🙈 隐藏词语" : "👁 偷看一下";
+  document.getElementById("dictPauseBtn").textContent = s.paused ? "▶ 继续" : "⏸ 暂停";
+
+  if (s.paused) return;
+
+  for (let r = 0; r < repeat; r++) {
+    if (s.runToken !== token || s.paused) return;
+    await speakText(item.w, rate);
+    if (s.runToken !== token || s.paused) return;
+    if (r === 0 && useCtx && item.c) {
+      await delay(350);
+      if (s.runToken !== token || s.paused) return;
+      await speakText(item.c, Math.min(1.05, rate + 0.08));
+    }
+    if (r < repeat - 1) await delay(900);
+  }
+
+  let left = pauseSec;
+  document.getElementById("dictCountdownText").textContent = `书写时间：${left} 秒后自动下一个（空格暂停）`;
+  s.timer = setInterval(() => {
+    if (s.runToken !== token || s.paused) { clearInterval(s.timer); return; }
+    left--;
+    if (left <= 0) {
+      clearInterval(s.timer);
+      s.timer = null;
+      if (s.index + 1 < s.items.length) {
+        s.index++; s.peeking = false;
+        playCurrentDictWord();
+      } else {
+        finishDictationToGrade();
+      }
+    } else {
+      document.getElementById("dictCountdownText").textContent = `书写时间：${left} 秒后自动下一个（空格暂停）`;
+    }
+  }, 1000);
+}
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+function dictReplay() { if (state.dictSession) { state.dictSession.paused = false; playCurrentDictWord(); } }
+function dictTogglePause() {
+  if (!state.dictSession) return;
+  state.dictSession.paused = !state.dictSession.paused;
+  if (state.dictSession.paused) {
+    stopDictTimers();
+    document.getElementById("dictPauseBtn").textContent = "▶ 继续";
+    document.getElementById("dictCountdownText").textContent = "已暂停（点击继续或按空格）";
+  } else {
+    playCurrentDictWord();
+  }
+}
+function dictTogglePeek() {
+  if (!state.dictSession) return;
+  state.dictSession.peeking = !state.dictSession.peeking;
+  const item = state.dictSession.items[state.dictSession.index];
+  const mask = document.getElementById("dictMask").checked && !state.dictSession.peeking;
+  const wEl = document.getElementById("dictDisplayWord");
+  wEl.textContent = mask ? "□".repeat(item.w.length) : item.w;
+  wEl.classList.toggle("masked", mask);
+  document.getElementById("dictPeekBtn").textContent = state.dictSession.peeking ? "🙈 隐藏词语" : "👁 偷看一下";
+}
+function dictPrev() {
+  if (!state.dictSession) return;
+  if (state.dictSession.index > 0) { state.dictSession.index--; state.dictSession.peeking = false; playCurrentDictWord(); }
+}
+function dictNext() {
+  if (!state.dictSession) return;
+  if (state.dictSession.index + 1 < state.dictSession.items.length) {
+    state.dictSession.index++; state.dictSession.peeking = false; playCurrentDictWord();
+  } else {
+    finishDictationToGrade();
+  }
+}
+function finishDictationToGrade() {
+  stopDictTimers();
+  document.getElementById("dictStageCard").style.display = "none";
+  document.getElementById("dictGradeCard").style.display = "block";
+  renderDictGradeList();
+}
+function renderDictGradeList() {
+  const s = state.dictSession;
+  if (!s) return;
+  const rightCount = s.grades.filter(Boolean).length;
+  const wrongCount = s.grades.length - rightCount;
+  document.getElementById("dictGradeSummary").innerHTML =
+    `<span>📋</span><div>共 <strong>${s.items.length}</strong> 词：写对 <strong style="color:var(--primary)">${rightCount}</strong> 词，写错 <strong style="color:var(--coral)">${wrongCount}</strong> 词。请对照本子把写错的词点为“✗ 写错”。</div>`;
+  document.getElementById("dictGradeList").innerHTML = s.items.map((item, i) => {
+    const ok = s.grades[i];
+    return `<div class="grade-row ${ok ? "right" : "wrong"}">
+      <div>
+        <strong style="font-size:18px;font-family:var(--font-serif);margin-right:8px">${i + 1}. ${esc(item.w)}</strong>
+        ${item.py ? `<span class="small muted">${esc(item.py)}</span>` : ""}
+        ${item.c ? `<span class="small muted">（${esc(item.c)}）</span>` : ""}
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-sm ${ok ? "btn-primary" : ""}" onclick="setDictGrade(${i}, true)">✓ 写对</button>
+        <button class="btn btn-sm ${!ok ? "btn-coral" : ""}" onclick="setDictGrade(${i}, false)">✗ 写错</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+function setDictGrade(i, ok) {
+  if (!state.dictSession) return;
+  state.dictSession.grades[i] = ok;
+  renderDictGradeList();
+}
+function markAllDict(ok) {
+  if (!state.dictSession) return;
+  state.dictSession.grades = state.dictSession.items.map(() => ok);
+  renderDictGradeList();
+}
+function saveDictMistakes() {
+  const s = state.dictSession;
+  if (!s) return;
+  const unitId = state.activeUnitKey.startsWith("u") ? Number(state.activeUnitKey.slice(1)) : 0;
+  let added = 0;
+  s.items.forEach((item, i) => {
+    if (!s.grades[i]) {
+      addMistake({
+        unitId,
+        type: "dictation",
+        stem: `听写词语：${item.w.replace(/./g, "□")}${item.py ? `（${item.py}）` : ""}`,
+        answer: item.w,
+        userAnswer: "听写错误",
+        explanation: item.c ? `语境提示：${item.c}` : "请对照课本反复默写巩固。"
+      });
+      added++;
+    }
+  });
+  if (added === 0) toast("太棒了！全对无需加入错题本 🎉");
+  else toast(`已将 ${added} 个错词加入错题本（明日提醒复习）`);
+  refreshHeaderBadges();
+}
+function exitDictation() {
+  stopDictTimers();
+  state.dictSession = null;
+  document.getElementById("dictStageCard").style.display = "none";
+  document.getElementById("dictGradeCard").style.display = "none";
+  document.getElementById("dictPrepCard").style.display = "block";
+}
+
+document.addEventListener("keydown", e => {
+  if (!state.dictSession || document.getElementById("dictStageCard").style.display === "none") return;
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+  if (e.code === "Space") { e.preventDefault(); dictTogglePause(); }
+  else if (e.code === "ArrowRight") { e.preventDefault(); dictNext(); }
+  else if (e.key === "r" || e.key === "R") { e.preventDefault(); dictReplay(); }
+});
+
+/* Custom Word Lists */
+let editingCustomId = null;
+function openCustomWordsModal(editId = null) {
+  editingCustomId = editId;
+  if (editId) {
+    const cl = state.customLists.find(x => x.id === editId);
+    document.getElementById("customListName").value = cl ? cl.name : "";
+    document.getElementById("customListRaw").value = cl ? cl.words.map(w => w.c ? `${w.w}|${w.c}` : w.w).join("\n") : "";
+  } else {
+    document.getElementById("customListName").value = "";
+    document.getElementById("customListRaw").value = "";
+  }
+  renderExistingCustomLists();
+  openModal("customWordsModal");
+}
+function renderExistingCustomLists() {
+  const el = document.getElementById("existingCustomLists");
+  if (!state.customLists.length) { el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="divider"></div><div class="small muted mb-1">已有自定义词表：</div>` +
+    state.customLists.map(cl => `<div class="grade-row">
+      <span><strong>${esc(cl.name)}</strong> <span class="small muted">（${cl.words.length} 词）</span></span>
+      <div class="btn-group">
+        <button class="btn btn-sm" onclick="openCustomWordsModal('${esc(cl.id)}')">编辑</button>
+        <button class="btn btn-sm btn-coral" onclick="deleteCustomList('${esc(cl.id)}')">删除</button>
+      </div>
+    </div>`).join("");
+}
+function saveCustomWordList() {
+  const name = document.getElementById("customListName").value.trim() || "未命名词表";
+  const raw = document.getElementById("customListRaw").value.trim();
+  if (!raw) return toast("请输入至少一个词语");
+  const lines = raw.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  const words = [];
+  lines.forEach(line => {
+    if (line.includes("|")) {
+      const [w, ...rest] = line.split("|");
+      if (w.trim()) words.push({ w: w.trim(), c: rest.join("|").trim() });
+    } else {
+      line.split(/[,，、;；\s]+/).map(x => x.trim()).filter(Boolean).forEach(w => words.push({ w, c: "" }));
+    }
+  });
+  if (!words.length) return toast("未解析出有效词语");
+  if (editingCustomId) {
+    const idx = state.customLists.findIndex(x => x.id === editingCustomId);
+    if (idx >= 0) state.customLists[idx] = { id: editingCustomId, name, words };
+  } else {
+    const id = uid();
+    state.customLists.push({ id, name, words });
+    editingCustomId = id;
+  }
+  saveJson("customLists", state.customLists);
+  closeModal("customWordsModal");
+  selectDictUnit("c_" + editingCustomId);
+  toast(`已保存「${name}」（${words.length} 词）`);
+}
+function deleteCustomList(id) {
+  if (!confirm("确定删除该自定义词表吗？")) return;
+  state.customLists = state.customLists.filter(x => x.id !== id);
+  saveJson("customLists", state.customLists);
+  if (state.activeUnitKey === "c_" + id) state.activeUnitKey = "u1";
+  renderDictUnitChips(); renderUnitHero(); renderWordGrid(); renderExistingCustomLists();
+  toast("已删除词表");
+}
+
+/* ============================================================
+   7. TAB 2: CLASSICS & CLOZE RECITATION
+   ============================================================ */
+function renderClassicsChips() {
+  const row = document.getElementById("classicsChips");
+  row.innerHTML = state.catalog.classics.map(c =>
+    `<button class="chip ${c.id === state.activeClassicId ? "active" : ""}" onclick="selectClassic('${esc(c.id)}')">
+      <span class="tag" style="padding:0 5px;font-size:10.5px">${esc(c.unitId)}单</span>${esc(c.title)}
+    </button>`
+  ).join("");
+}
+
+function selectClassic(id) {
+  state.activeClassicId = id;
+  renderClassicsChips();
+  renderClassicViewer();
+}
+
+function jumpToClassic(id) {
+  switchTab("classics");
+  selectClassic(id);
+}
+
+function buildClozeLine(line) {
+  // Mask alternating key characters while keeping punctuation visible
+  const chars = Array.from(line);
+  const punct = /[，。？！、；：“”‘’（）—《》〔〕·\s]/;
+  let contentCount = 0;
+  return chars.map(ch => {
+    if (punct.test(ch)) return esc(ch);
+    contentCount++;
+    // For quotes with author "——", stop cloze after dash
+    if (ch === "—") return esc(ch);
+    const hide = contentCount % 2 === 0;
+    if (hide) {
+      return `<span class="cloze-blank" onclick="this.classList.toggle('revealed')">${esc(ch)}</span>`;
+    }
+    return esc(ch);
+  }).join("");
+}
+
+function renderClassicViewer() {
+  const c = state.catalog.classics.find(x => x.id === state.activeClassicId) || state.catalog.classics[0];
+  if (!c) return;
+  const wrap = document.getElementById("classicViewer");
+  const isQuote = c.title.includes("名言");
+  const bodyHtml = c.lines.map(line => {
+    if (isQuote && line.includes("——")) {
+      const [main, author] = line.split("——");
+      return `<div>${state.classicClozeMode ? buildClozeLine(main) : esc(main)}<span class="small muted"> ——${esc(author)}</span></div>`;
+    }
+    return `<div>${state.classicClozeMode ? buildClozeLine(line) : esc(line)}</div>`;
+  }).join("");
+
+  wrap.innerHTML = `
+    <div class="poem-card">
+      <div class="flex-between mb-2">
+        <span class="tag blue">第 ${c.unitId} 单元 · ${esc(c.kind)}</span>
+        <div class="btn-group">
+          <button class="btn btn-sm ${state.classicClozeMode ? "btn-primary" : ""}" onclick="toggleClassicCloze()">
+            ${state.classicClozeMode ? "✓ 挖空背诵中（点字显答案）" : "🙈 开启挖空背诵"}
+          </button>
+          ${state.classicClozeMode ? `<button class="btn btn-sm" onclick="revealAllCloze()">全部显示</button>` : ""}
+          <button class="btn btn-sm" onclick="readClassicAloud()">🔊 朗读</button>
+          <button class="btn btn-sm btn-soft" onclick="jumpToPracticeClassic(${c.unitId}, '${esc(c.id)}')">✨ AI 出题</button>
+          <button class="btn btn-sm" onclick="goPrint('classic', '${esc(c.id)}')">🖨️ 打印默写单</button>
+        </div>
+      </div>
+
+      <div class="poem-header">
+        <h2 class="poem-title">${esc(c.title)}</h2>
+        <div class="poem-meta">${esc(c.author)}</div>
+      </div>
+
+      <div class="poem-body ${c.prose ? "prose" : ""}">${bodyHtml}</div>
+
+      <div class="card-soft" style="max-width:740px;margin:0 auto">
+        <div class="mb-1"><strong>重点字词注释：</strong><span class="small">${esc(c.notes)}</span></div>
+        <div><strong>译文 / 主旨：</strong><span class="small">${esc(c.meaning)}</span></div>
+      </div>
+    </div>
+  `;
+}
+
+function toggleClassicCloze() {
+  state.classicClozeMode = !state.classicClozeMode;
+  renderClassicViewer();
+}
+function revealAllCloze() {
+  document.querySelectorAll("#classicViewer .cloze-blank").forEach(el => el.classList.add("revealed"));
+}
+function readClassicAloud() {
+  const c = state.catalog.classics.find(x => x.id === state.activeClassicId);
+  if (!c) return;
+  speakText(`${c.title}。${c.author}。${c.lines.join(" ")}`, 0.85);
+}
+
+/* ============================================================
+   8. AI CLIENT: SERIAL LOCK + BACKOFF + ADAPTIVE FALLBACK
+   ============================================================ */
+let aiChain = Promise.resolve();
+
+function enqueueAI(taskFn) {
+  const run = aiChain.then(async () => {
+    state.aiQueueBusy = true;
+    refreshHeaderBadges();
+    try { return await taskFn(); }
+    finally {
+      state.aiQueueBusy = false;
+      refreshHeaderBadges();
+    }
+  });
+  aiChain = run.catch(() => {});
+  return run;
+}
+
+function resolveChatEndpoint(baseUrl) {
+  let u = (baseUrl || "").trim().replace(/\/+$/, "");
+  if (!u) return "";
+  if (/\/chat\/completions$/i.test(u)) return u;
+  return u + "/chat/completions";
+}
+
+function getEffectiveThinking(taskKind) {
+  const m = state.settings.thinkingMode || "disabled";
+  if (m === "omit") return null;
+  if (m === "auto") {
+    return (taskKind === "reading" || taskKind === "writing" || taskKind === "verify")
+      ? { type: "enabled" }
+      : { type: "disabled" };
+  }
+  return { type: m };
+}
+
+async function callLLM({ messages, taskKind = "quiz", expectJson = true, temperature = 0.6, maxTokens = 2400, onStatus }) {
+  const endpoint = resolveChatEndpoint(state.settings.baseUrl);
+  if (!endpoint) throw new Error("请先在「设置」中填写 Base URL。");
+  if (!state.settings.model) throw new Error("请先在「设置」中填写模型名称。");
+  if (!state.settings.apiKey && !state.settings.workerProxy) {
+    throw new Error("请先在「设置」中填写 API Key（若使用环境变量代理，请勾选“代理模式”）。");
+  }
+
+  let includeThinking = getEffectiveThinking(taskKind) !== null;
+  let includeJsonMode = expectJson && Boolean(state.settings.useJsonMode);
+
+  const controller = new AbortController();
+  state.activeAbort = controller;
+
+  const maxAttempts = 3;
+  try {
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      const payload = {
+        model: state.settings.model.trim(),
+        messages,
+        temperature,
+        max_tokens: maxTokens
+      };
+      if (includeThinking) payload.thinking = getEffectiveThinking(taskKind);
+      if (includeJsonMode) payload.response_format = { type: "json_object" };
+
+      const headers = { "Content-Type": "application/json" };
+      if (state.settings.apiKey) headers["Authorization"] = `Bearer ${state.settings.apiKey.trim()}`;
+
+      onStatus && onStatus(`正在请求 ${state.settings.model}（第 ${attempt}/${maxAttempts} 次）…`);
+
+      let resp;
+      try {
+        resp = await fetch(endpoint, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+      } catch (err) {
+        if (err.name === "AbortError") throw new Error("请求已取消。");
+        // Detect likely CORS / network block
+        const corsError = new Error(
+          "浏览器无法直连该接口（极大概率是 CORS 跨域拦截或网络不可达）。请到「设置 → 连通性与 CORS 实测」查看零成本 Cloudflare Workers 转发代理方案。"
+        );
+        corsError.isCors = true;
+        throw corsError;
+      }
+
+      const rawBody = await resp.text();
+      if (!resp.ok) {
+        // Adaptive fallback on 400 if thinking or response_format unsupported
+        if (resp.status === 400 && (includeThinking || includeJsonMode)) {
+          const lower = rawBody.toLowerCase();
+          let downgraded = false;
+          if (includeThinking && (lower.includes("thinking") || lower.includes("unknown") || lower.includes("invalid"))) {
+            includeThinking = false; downgraded = true;
+          }
+          if (includeJsonMode && (lower.includes("response_format") || lower.includes("json_object"))) {
+            includeJsonMode = false; downgraded = true;
+          }
+          if (downgraded) {
+            onStatus && onStatus("接口不支持部分高级参数，正在自动降级重试…");
+            continue;
+          }
+        }
+        if ((resp.status === 429 || resp.status >= 500) && attempt < maxAttempts) {
+          const waitSec = Math.round(1.5 * Math.pow(2, attempt - 1) * 10) / 10;
+          onStatus && onStatus(`触发限流/服务繁忙（HTTP ${resp.status}），${waitSec} 秒后自动重试…`);
+          await delay(waitSec * 1000);
+          continue;
+        }
+        throw new Error(`HTTP ${resp.status}：${rawBody.slice(0, 260)}`);
+      }
+
+      let data;
+      try { data = JSON.parse(rawBody); }
+      catch { throw new Error("接口返回的不是合法 JSON：" + rawBody.slice(0, 200)); }
+
+      const msg = data?.choices?.[0]?.message || {};
+      const content = msg.content || "";
+      if (!content && msg.reasoning_content) {
+        throw new Error("模型思考内容过多占满了 max_tokens，未输出正文。请在设置中将 Thinking 改为 disabled 后重试。");
+      }
+      return { content, raw: data, finishReason: data?.choices?.[0]?.finish_reason || "" };
+    }
+  } finally {
+    if (state.activeAbort === controller) state.activeAbort = null;
+  }
+}
+
+function cancelActiveAI() {
+  if (state.activeAbort) state.activeAbort.abort();
+}
+
+function extractJsonRobust(text) {
+  let s = String(text || "").trim();
+  // Strip ```json ... ``` fences
+  const fenceMatch = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fenceMatch) s = fenceMatch[1].trim();
+  try { return JSON.parse(s); } catch {}
+  // Extract first {...} or [...]
+  const objStart = s.indexOf("{");
+  const objEnd = s.lastIndexOf("}");
+  if (objStart >= 0 && objEnd > objStart) {
+    try { return JSON.parse(s.slice(objStart, objEnd + 1)); } catch {}
+  }
+  const arrStart = s.indexOf("[");
+  const arrEnd = s.lastIndexOf("]");
+  if (arrStart >= 0 && arrEnd > arrStart) {
+    try { return JSON.parse(s.slice(arrStart, arrEnd + 1)); } catch {}
+  }
+  return null;
+}
+
+/* ============================================================
+   9. TAB 3: AI PRACTICE GENERATOR + VERIFY + VARIANT
+   ============================================================ */
+function initPracticeSelectors() {
+  const unitSel = document.getElementById("pracUnit");
+  unitSel.innerHTML = state.catalog.units.map(u =>
+    `<option value="${u.id}">${esc(u.title)} · ${esc(u.theme)}</option>`
+  ).join("");
+  syncPracticeClassicOptions();
+  onPracticeTypeChange();
+  refreshPracticeState();
+}
+
+function syncPracticeClassicOptions() {
+  const uidNum = Number(document.getElementById("pracUnit").value) || 1;
+  const sel = document.getElementById("pracClassicId");
+  const matched = state.catalog.classics.filter(c => c.unitId === uidNum);
+  const others = state.catalog.classics.filter(c => c.unitId !== uidNum);
+  sel.innerHTML =
+    (matched.length ? `<optgroup label="本单元推荐">` + matched.map(c => `<option value="${esc(c.id)}">${esc(c.title)}（${esc(c.kind)}）</option>`).join("") + `</optgroup>` : "") +
+    `<optgroup label="全册其他篇目">` + others.map(c => `<option value="${esc(c.id)}">[${c.unitId}单元] ${esc(c.title)}</option>`).join("") + `</optgroup>`;
+
+  const u = state.catalog.units.find(x => x.id === uidNum);
+  document.getElementById("pracElementHint").textContent = u ? `本单元语文要素：${u.elements[0]}` : "";
+}
+
+function onPracticeTypeChange() {
+  const t = document.getElementById("pracType").value;
+  document.getElementById("pracClassicWrap").style.display = t === "classic" ? "block" : "none";
+  document.getElementById("pracTextWrap").style.display = (t === "reading" || t === "writing") ? "block" : "none";
+  document.getElementById("pracCountWrap").style.display = t === "writing" ? "none" : "block";
+  if (t === "reading") {
+    document.getElementById("pracTextLabel").textContent = "粘贴短文段落（100～450 字）";
+    document.getElementById("pracTextHelper").textContent = "AI 将只围绕你粘贴的段落出理解题，并拆出得分点与示范作答。";
+  } else if (t === "writing") {
+    document.getElementById("pracTextLabel").textContent = "粘贴孩子的习作片段（80～300 字）";
+    document.getElementById("pracTextHelper").textContent = "AI 严禁代写全文，只按小学四年级标准给出亮点、2～3 处修改脚手架和句子升格示范。";
+  }
+}
+
+function refreshPracticeState() {
+  const ok = hasUsableApi();
+  document.getElementById("practiceNoKeyWarn").style.display = ok ? "none" : "flex";
+  const st = document.getElementById("practiceApiState");
+  st.className = "tag " + (ok ? "green" : "amber");
+  st.textContent = ok ? `模型：${state.settings.model}` : "未配置 Key";
+}
+
+function jumpToPractice(unitId) {
+  switchTab("practice");
+  document.getElementById("pracUnit").value = String(unitId);
+  syncPracticeClassicOptions();
+}
+function jumpToPracticeClassic(unitId, classicId) {
+  switchTab("practice");
+  document.getElementById("pracUnit").value = String(unitId);
+  document.getElementById("pracType").value = "classic";
+  syncPracticeClassicOptions();
+  onPracticeTypeChange();
+  document.getElementById("pracClassicId").value = classicId;
+}
+
+function buildQuizPrompt(unit, type, count, classic, sourceText) {
+  const sampleWords = unit.words.slice(0, 18).map(w => w.w).join("、");
+  const system = `你是经验丰富的中国小学语文四年级资深教研员，熟悉统编版四年级下册教材与新课标。
+核心要求：
+1. 必须严格输出一个合法 JSON 对象，不要输出任何额外说明或 Markdown 围栏。
+2. 难度精准贴合小学四年级下册，表述儿童友好、严谨无歧义。
+3. 严禁自相矛盾：病句题的“原句”必须确实有明显语病且“修改后”通顺准确；多音字读音必须严格符合《现代汉语词典》第7版。`;
+
+  if (type === "writing") {
+    return {
+      system,
+      user: `请评点下面这段四年级学生的习作片段，并给出“升格脚手架”。注意：绝对不要帮孩子重写整篇文章！
+单元参考主题：${unit.theme}；语文要素：${unit.elements.join("；")}。
+习作片段：
+"""
+${sourceText}
+"""
+请返回 JSON 对象，字段如下：
+{
+  "strengths": ["值得肯定的亮点1", "亮点2"],
+  "suggestions": [
+    { "issue": "具体哪句话/什么问题（如流水账/缺乏动作细节）", "tip": "给孩子的修改方向/脚手架", "before": "原句节选", "after": "1～2句升格示范（仅示范该句）" }
+  ],
+  "checklist": ["孩子自己修改时可以对照的自查项1", "自查项2"]
+}`
+    };
+  }
+
+  let taskDesc = "";
+  let schemaHint = "";
+  if (type === "polyphone") {
+    taskDesc = `围绕四年级下册${unit.title}（${unit.theme}）参考词语（${sampleWords}），出 ${count} 道「字词形近字、易错字或多音字读音辨析」单选题（4个选项 A/B/C/D）。`;
+    schemaHint = `每题格式：{"type":"polyphone","mode":"mcq","stem":"题干","options":["选项1内容","选项2内容","选项3内容","选项4内容"],"answer":"A","explanation":"简明解析（含拼音或字形辨析）"}。注意 answer 只能是 A/B/C/D，不要在 options 里重复写 "A. " 前缀。`;
+  } else if (type === "error_fix") {
+    taskDesc = `围绕小学四年级常见语病（搭配不当、成分残缺、重复啰嗦、前后矛盾、语序颠倒、用词不当），出 ${count} 道「病句修改」练习（语境尽量贴近“${unit.theme}”）。`;
+    schemaHint = `每题格式：{"type":"error_fix","mode":"rewrite","stem":"请修改下面的病句：……","answer":"修改后的正确句子","explanation":"病因类型 + 怎么改"}。务必复核原句确实有病、改后完全通顺。`;
+  } else if (type === "sentence") {
+    taskDesc = `围绕小学四年级下册句型转换（把字句/被字句、陈述句改反问句、反问句改陈述句、直述句改转述句、缩句、比喻/拟人扩句），出 ${count} 道练习（语境贴近“${unit.theme}”）。`;
+    schemaHint = `每题格式：{"type":"sentence","mode":"rewrite","stem":"按要求改写句子……","answer":"参考答案句子","explanation":"改写口诀与易错提醒（如引号、人称、问号变化）"}。`;
+  } else if (type === "element") {
+    taskDesc = `紧扣${unit.title}语文要素「${unit.elements.join("；")}」以及四年级必考表达手法（比喻/拟人/排比/反问、动作/语言/神态描写、列数字/作比较/打比方说明方法、关键句作用），出 ${count} 道单选题。`;
+    schemaHint = `每题格式：{"type":"element","mode":"mcq","stem":"题干（含简短例句）","options":["选项1","选项2","选项3","选项4"],"answer":"B","explanation":"解析"}。options 不带 "A. " 前缀。`;
+  } else if (type === "classic") {
+    taskDesc = `严格基于以下精确原文（绝不可擅自篡改字词），出 ${count} 道「古诗文挖空 / 字词注释 / 诗句理解」题（前几道可以是挖空填空或改写，也可以穿插单选题）：
+标题：《${classic.title}》 ${classic.author}
+原文：
+${classic.lines.join("\n")}
+参考注释：${classic.notes}`;
+    schemaHint = `每题格式：单选题用 {"type":"classic","mode":"mcq","stem":"...","options":["...","...","...","..."],"answer":"A","explanation":"..."}；填空默写用 {"type":"classic","mode":"rewrite","stem":"...","answer":"标准答案","explanation":"..."}。`;
+  } else if (type === "reading") {
+    taskDesc = `严格基于下面这段短文，出 ${Math.min(count, 5)} 道四年级下册阅读理解开放题（涵盖信息提取、关键语句体会、修辞/描写作用等），并拆解“得分点”。
+短文：
+"""
+${sourceText}
+"""`;
+    schemaHint = `每题格式：{"type":"reading","mode":"open","stem":"问题","answer":"满分示范作答","explanation":"得分点拆解：1. ...  2. ..."}。`;
+  }
+
+  return {
+    system,
+    user: `${taskDesc}
+
+输出 JSON 顶层结构必须是：
+{
+  "title": "本组练习标题",
+  "items": [ ... ]
+}
+${schemaHint}`
+  };
+}
+
+async function generatePractice() {
+  const unitId = Number(document.getElementById("pracUnit").value) || 1;
+  const unit = state.catalog.units.find(u => u.id === unitId) || state.catalog.units[0];
+  const type = document.getElementById("pracType").value;
+  const count = Number(document.getElementById("pracCount").value) || 5;
+  const classicId = document.getElementById("pracClassicId").value;
+  const classic = state.catalog.classics.find(c => c.id === classicId) || state.catalog.classics[0];
+  const sourceText = document.getElementById("pracSourceText").value.trim();
+
+  if ((type === "reading" || type === "writing") && sourceText.length < 20) {
+    return toast("请先粘贴至少 20 字以上的短文或习作片段");
+  }
+
+  const prompt = buildQuizPrompt(unit, type, count, classic, sourceText);
+  const statusBox = document.getElementById("pracStatusBox");
+  const genBtn = document.getElementById("pracGenBtn");
+  const cancelBtn = document.getElementById("pracCancelBtn");
+
+  genBtn.disabled = true;
+  cancelBtn.style.display = "inline-flex";
+  statusBox.innerHTML = `<div class="notice info" style="margin:0"><span>⏳</span><div id="pracStatusMsg">已加入串行队列，准备生成…</div></div>`;
+
+  try {
+    const res = await enqueueAI(() => callLLM({
+      messages: [
+        { role: "system", content: prompt.system },
+        { role: "user", content: prompt.user }
+      ],
+      taskKind: type,
+      expectJson: true,
+      temperature: type === "classic" || type === "polyphone" ? 0.35 : 0.6,
+      maxTokens: type === "writing" || type === "reading" ? 2800 : 2200,
+      onStatus: txt => {
+        const el = document.getElementById("pracStatusMsg");
+        if (el) el.textContent = txt;
+      }
+    }));
+
+    const parsed = extractJsonRobust(res.content);
+    statusBox.innerHTML = "";
+
+    if (type === "writing") {
+      renderWritingFeedback(parsed, res.content, sourceText);
+      return;
+    }
+
+    if (parsed && Array.isArray(parsed.items || parsed.questions || parsed.data)) {
+      const rawItems = parsed.items || parsed.questions || parsed.data;
+      const items = rawItems.map((it, idx) => normalizeQuizItem(it, type, unitId, idx));
+      state.currentQuiz = {
+        title: parsed.title || `${unit.title} · ${TYPE_LABELS[type]}练习`,
+        type,
+        unitId,
+        items,
+        rawText: ""
+      };
+      renderCurrentQuiz();
+      toast(`已生成 ${items.length} 道练习题！`);
+    } else if (Array.isArray(parsed)) {
+      const items = parsed.map((it, idx) => normalizeQuizItem(it, type, unitId, idx));
+      state.currentQuiz = { title: `${unit.title} · ${TYPE_LABELS[type]}练习`, type, unitId, items, rawText: "" };
+      renderCurrentQuiz();
+    } else {
+      state.currentQuiz = { title: `${unit.title} · 文本结果`, type, unitId, items: [], rawText: res.content };
+      renderCurrentQuiz();
+      statusBox.innerHTML = `<div class="notice warn" style="margin:0"><span>⚠️</span><div>模型输出未严格符合 JSON 格式，已自动退回纯文本展示（可直接阅读或重试）。</div></div>`;
+    }
+  } catch (err) {
+    statusBox.innerHTML = `<div class="notice err" style="margin:0"><span>❌</span><div>${esc(err.message)}</div></div>`;
+  } finally {
+    genBtn.disabled = false;
+    cancelBtn.style.display = "none";
+  }
+}
+
+function normalizeQuizItem(it, fallbackType, unitId, idx) {
+  const opts = Array.isArray(it.options)
+    ? it.options.map(o => String(o).replace(/^[A-D][\.、．\s]+/i, "").trim())
+    : [];
+  const mode = opts.length >= 2 ? "mcq" : (it.mode || "rewrite");
+  return {
+    id: uid() + "_" + idx,
+    type: it.type || fallbackType,
+    unitId,
+    mode,
+    stem: String(it.stem || it.question || "").trim(),
+    options: opts,
+    answer: String(it.answer || "").trim(),
+    explanation: String(it.explanation || it.analysis || "").trim(),
+    userPick: null,
+    userText: "",
+    revealed: false,
+    result: null, // "right" | "wrong" | null
+    savedMistake: false,
+    verifyText: ""
+  };
+}
+
+function renderWritingFeedback(parsed, rawText, sourceText) {
+  document.getElementById("pracResultToolbar").style.display = "block";
+  document.getElementById("pracResultTitle").textContent = "习作片段升格脚手架";
+  const box = document.getElementById("pracQuizContainer");
+  if (!parsed || (!parsed.strengths && !parsed.suggestions)) {
+    box.innerHTML = `<div class="card"><div style="white-space:pre-wrap">${esc(rawText)}</div></div>`;
+    return;
+  }
+  box.innerHTML = `
+    <div class="card">
+      <div class="small muted mb-1">原片段：</div>
+      <div class="card-soft mb-2" style="white-space:pre-wrap;font-family:var(--font-serif);font-size:17px">${esc(sourceText)}</div>
+      <h4 style="margin:8px 0 6px;color:var(--primary)">🌟 写得好的地方</h4>
+      <ul style="margin:0 0 12px 20px">${(parsed.strengths || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+      <h4 style="margin:8px 0 8px;color:var(--amber)">🔧 可以这样升级（不代写全文）</h4>
+      ${(parsed.suggestions || []).map((sg, i) => `
+        <div class="card-soft mb-2">
+          <div><strong>${i + 1}. ${esc(sg.issue || "")}</strong></div>
+          <div class="small mt-1">💡 <strong>修改脚手架：</strong>${esc(sg.tip || "")}</div>
+          ${sg.before ? `<div class="small muted mt-1">原句：${esc(sg.before)}</div>` : ""}
+          ${sg.after ? `<div class="small mt-1" style="color:var(--primary)"><strong>升格示范句：</strong>${esc(sg.after)}</div>` : ""}
+        </div>
+      `).join("")}
+      ${parsed.checklist?.length ? `<h4 style="margin:10px 0 6px">✅ 改稿自查清单</h4><ul style="margin:0 0 0 20px">${parsed.checklist.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+    </div>
+  `;
+}
+
+function renderCurrentQuiz() {
+  const q = state.currentQuiz;
+  const tb = document.getElementById("pracResultToolbar");
+  const container = document.getElementById("pracQuizContainer");
+  if (!q) { tb.style.display = "none"; container.innerHTML = ""; return; }
+  tb.style.display = "block";
+  document.getElementById("pracResultTitle").textContent = q.title;
+
+  if (q.rawText && !q.items.length) {
+    container.innerHTML = `<div class="card"><div style="white-space:pre-wrap">${esc(q.rawText)}</div></div>`;
+    return;
+  }
+
+  container.innerHTML = q.items.map((it, idx) => {
+    const letters = ["A", "B", "C", "D"];
+    let body = "";
+    if (it.mode === "mcq" && it.options.length) {
+      const ansKey = it.answer.trim().charAt(0).toUpperCase();
+      body = `<div class="opt-list">${it.options.map((opt, oi) => {
+        const key = letters[oi];
+        let cls = "";
+        if (it.result) {
+          if (key === ansKey) cls = "right";
+          else if (it.userPick === key) cls = "wrong";
+        }
+        return `<button class="opt-btn ${cls}" ${it.result ? "disabled" : ""} onclick="pickQuizOption(${idx}, '${key}')">
+          <span class="opt-key">${key}</span><span>${esc(opt)}</span>
+        </button>`;
+      }).join("")}</div>`;
+    } else {
+      body = `
+        <textarea class="textarea" style="min-height:66px" placeholder="可在纸上写，也可在此输入答案再对照参考答案自评……"
+          oninput="state.currentQuiz.items[${idx}].userText=this.value">${esc(it.userText)}</textarea>
+        <div class="btn-group mt-1">
+          ${!it.revealed ? `<button class="btn btn-soft btn-sm" onclick="revealQuizItem(${idx})">👀 显示参考答案并自评</button>` : ""}
+          ${it.revealed ? `
+            <button class="btn btn-sm ${it.result === "right" ? "btn-primary" : ""}" onclick="selfGradeQuiz(${idx}, 'right')">✓ 我答对了</button>
+            <button class="btn btn-sm ${it.result === "wrong" ? "btn-coral" : ""}" onclick="selfGradeQuiz(${idx}, 'wrong')">✗ 我答错了（记错题）</button>
+          ` : ""}
+        </div>`;
+    }
+
+    const showExplain = it.result !== null || it.revealed;
+    return `<div class="q-card ${it.result || ""}">
+      <div class="flex-between">
+        <div class="btn-group">
+          <span class="tag blue">第 ${idx + 1} 题</span>
+          <span class="tag">${esc(TYPE_LABELS[it.type] || it.type)}</span>
+          ${it.savedMistake ? `<span class="tag coral">已入错题本</span>` : ""}
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-sm btn-ghost" onclick="verifyQuizItem(${idx})" title="防小模型误判">🧐 存疑/复核</button>
+          <button class="btn btn-sm btn-ghost" onclick="openVariantFromQuiz(${idx})">✨ 变式再练</button>
+        </div>
+      </div>
+      <div class="q-stem">${esc(it.stem)}</div>
+      ${body}
+      ${showExplain ? `
+        <div class="q-explain">
+          <div><strong>参考答案：</strong>${esc(it.answer)}</div>
+          <div class="mt-1"><strong>解析：</strong>${esc(it.explanation)}</div>
+        </div>
+      ` : ""}
+      ${it.verifyText ? `<div class="q-verify"><strong>二次复核意见：</strong>\n${esc(it.verifyText)}</div>` : ""}
+    </div>`;
+  }).join("");
+}
+
+function pickQuizOption(idx, key) {
+  const it = state.currentQuiz?.items[idx];
+  if (!it || it.result) return;
+  it.userPick = key;
+  const ansKey = it.answer.trim().charAt(0).toUpperCase();
+  it.result = (key === ansKey) ? "right" : "wrong";
+  it.revealed = true;
+  if (it.result === "wrong" && !it.savedMistake) {
+    addMistakeFromQuiz(it, `选了 ${key}`);
+  }
+  renderCurrentQuiz();
+}
+function revealQuizItem(idx) {
+  const it = state.currentQuiz?.items[idx];
+  if (!it) return;
+  it.revealed = true;
+  renderCurrentQuiz();
+}
+function selfGradeQuiz(idx, res) {
+  const it = state.currentQuiz?.items[idx];
+  if (!it) return;
+  it.result = res;
+  if (res === "wrong" && !it.savedMistake) {
+    addMistakeFromQuiz(it, it.userText || "纸上作答错误");
+  }
+  renderCurrentQuiz();
+}
+function addMistakeFromQuiz(it, userAns) {
+  addMistake({
+    unitId: it.unitId,
+    type: it.type,
+    stem: it.stem + (it.options?.length ? "\n" + it.options.map((o, i) => `${"ABCD"[i]}. ${o}`).join("\n") : ""),
+    answer: it.answer,
+    userAnswer: userAns,
+    explanation: it.explanation
+  });
+  it.savedMistake = true;
+  toast("已自动记入错题本（1 天后提醒复习）");
+  refreshHeaderBadges();
+}
+
+async function verifyQuizItem(idx) {
+  const it = state.currentQuiz?.items[idx];
+  if (!it) return;
+  if (!hasUsableApi()) return toast("请先在设置中配置 AI 接口");
+  it.verifyText = "正在请 AI 换个角度二次复核这道题…";
+  renderCurrentQuiz();
+  try {
+    const res = await enqueueAI(() => callLLM({
+      messages: [
+        { role: "system", content: "你是严谨的小学语文教研审题专家。请独立检查下面题目是否存在出题错误、多解、歧义或参考答案错误，简明给出结论（准确 / 存疑 / 有误）和修正建议。" },
+        { role: "user", content: `题干：${it.stem}\n选项：${(it.options||[]).join(" | ")}\n给出的参考答案：${it.answer}\n解析：${it.explanation}` }
+      ],
+      taskKind: "verify",
+      expectJson: false,
+      temperature: 0.2,
+      maxTokens: 900
+    }));
+    it.verifyText = res.content.trim();
+    // If flagged, mark related mistake if saved
+    if (/有误|存疑|错误|歧义/.test(it.verifyText)) {
+      const found = state.mistakes.find(m => m.stem.startsWith(it.stem.slice(0, 18)));
+      if (found) { found.flagged = true; saveJson("mistakes", state.mistakes); refreshHeaderBadges(); }
+    }
+    renderCurrentQuiz();
+  } catch (err) {
+    it.verifyText = "复核失败：" + err.message;
+    renderCurrentQuiz();
+  }
+}
+
+function clearCurrentQuiz() {
+  state.currentQuiz = null;
+  renderCurrentQuiz();
+}
+
+/* Variant practice (from quiz item OR mistake card) */
+function openVariantFromQuiz(idx) {
+  const it = state.currentQuiz?.items[idx];
+  if (!it) return;
+  launchVariantModal(it.stem, it.answer, it.explanation, it.type, it.unitId);
+}
+function openVariantFromMistake(id) {
+  const m = state.mistakes.find(x => x.id === id);
+  if (!m) return;
+  launchVariantModal(m.stem, m.answer, m.explanation, m.type, m.unitId);
+}
+
+async function launchVariantModal(stem, answer, explanation, type, unitId) {
+  if (!hasUsableApi()) return toast("请先在设置中配置 AI 接口");
+  openModal("variantModal");
+  const body = document.getElementById("variantBody");
+  body.innerHTML = `<div class="notice info"><span>⏳</span><div>正在根据原题考点生成 2 道「变式新题」（避免孩子机械背答案）…</div></div>`;
+  try {
+    const res = await enqueueAI(() => callLLM({
+      messages: [
+        { role: "system", content: "你是小学四年级语文老师。请根据原错题的【同一个考点】，换全新的词句出 2 道难度相当的变式题，只输出合法 JSON 对象。" },
+        { role: "user", content: `原题：${stem}\n参考答案：${answer}\n考点解析：${explanation}\n\n请返回 JSON：{"items":[{"stem":"...","answer":"...","explanation":"..."}]}` }
+      ],
+      taskKind: "variant",
+      expectJson: true,
+      temperature: 0.65,
+      maxTokens: 1200
+    }));
+    const parsed = extractJsonRobust(res.content);
+    const items = parsed?.items || (Array.isArray(parsed) ? parsed : []);
+    if (!items.length) {
+      body.innerHTML = `<div style="white-space:pre-wrap">${esc(res.content)}</div>`;
+      return;
+    }
+    body.innerHTML = `<div class="small muted mb-2">先自己动脑做一遍，再点击“看答案”核对：</div>` +
+      items.map((v, i) => `
+        <div class="q-card">
+          <div class="tag green mb-1">变式题 ${i + 1}</div>
+          <div class="q-stem">${esc(v.stem)}</div>
+          <details class="mt-1">
+            <summary style="cursor:pointer;color:var(--primary);font-weight:600">👀 点击查看答案与解析</summary>
+            <div class="q-explain mt-1">
+              <div><strong>参考答案：</strong>${esc(v.answer)}</div>
+              <div class="mt-1"><strong>解析：</strong>${esc(v.explanation)}</div>
+            </div>
+          </details>
+        </div>
+      `).join("");
+  } catch (err) {
+    body.innerHTML = `<div class="notice err"><span>❌</span><div>${esc(err.message)}</div></div>`;
+  }
+}
+
+/* ============================================================
+   10. TAB 4: MISTAKE BOOK (EBBINGHAUS 1/2/4/7/15 DAYS)
+   ============================================================ */
+function addMistake({ unitId = 0, type = "manual", stem, answer = "", userAnswer = "", explanation = "" }) {
+  const m = {
+    id: uid(),
+    unitId,
+    type,
+    stem: String(stem || "").trim(),
+    answer: String(answer || "").trim(),
+    userAnswer: String(userAnswer || "").trim(),
+    explanation: String(explanation || "").trim(),
+    note: "",
+    stage: 0, // index into EBBINGHAUS_DAYS
+    reviewCount: 0,
+    flagged: false,
+    mastered: false,
+    createdAt: Date.now(),
+    nextReviewAt: Date.now() + EBBINGHAUS_DAYS[0] * 86400000
+  };
+  state.mistakes.unshift(m);
+  saveJson("mistakes", state.mistakes);
+  refreshHeaderBadges();
+  return m;
+}
+
+function setMistakeFilter(f) {
+  state.mistakeFilter = f;
+  document.querySelectorAll(".stat-box").forEach(b => b.classList.toggle("active", b.dataset.filter === f));
+  renderMistakes();
+}
+
+function getFilteredMistakes() {
+  const unitF = document.getElementById("mistakeUnitFilter")?.value || "all";
+  const typeF = document.getElementById("mistakeTypeFilter")?.value || "all";
+  return state.mistakes.filter(m => {
+    if (state.mistakeFilter === "due" && !isDue(m)) return false;
+    if (state.mistakeFilter === "all" && m.mastered) return false;
+    if (state.mistakeFilter === "flagged" && !m.flagged) return false;
+    if (state.mistakeFilter === "mastered" && !m.mastered) return false;
+    if (unitF !== "all" && String(m.unitId) !== unitF) return false;
+    if (typeF !== "all" && m.type !== typeF) return false;
+    return true;
+  });
+}
+
+function renderMistakes() {
+  document.getElementById("statDue").textContent = state.mistakes.filter(isDue).length;
+  document.getElementById("statAll").textContent = state.mistakes.filter(m => !m.mastered).length;
+  document.getElementById("statFlagged").textContent = state.mistakes.filter(m => m.flagged).length;
+  document.getElementById("statMastered").textContent = state.mistakes.filter(m => m.mastered).length;
+
+  const list = getFilteredMistakes();
+  const container = document.getElementById("mistakeList");
+  if (!list.length) {
+    container.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);padding:34px 16px">
+      ${state.mistakeFilter === "due" ? "🎉 今天没有到期要复习的错题！" : "暂无符合条件的记录。"}
+    </div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(m => {
+    const dueStr = m.mastered ? "已掌握归档"
+      : isDue(m) ? "今日到期"
+      : `${Math.max(1, Math.ceil((m.nextReviewAt - Date.now()) / 86400000))} 天后复习`;
+    const uTag = m.unitId > 0 ? `第${m.unitId}单元` : "自定义";
+    return `<div class="q-card">
+      <div class="flex-between mb-1">
+        <div class="btn-group">
+          <span class="tag blue">${esc(uTag)}</span>
+          <span class="tag">${esc(TYPE_LABELS[m.type] || m.type)}</span>
+          <span class="tag ${isDue(m) ? "coral" : m.mastered ? "green" : "amber"}">${dueStr}</span>
+          <span class="small muted">阶段 ${m.stage + 1}/${EBBINGHAUS_DAYS.length}（已复习 ${m.reviewCount} 次）</span>
+          ${m.flagged ? `<span class="tag amber">待复核</span>` : ""}
+        </div>
+        <button class="btn btn-sm btn-ghost" onclick="toggleMistakeFlag('${esc(m.id)}')">${m.flagged ? "取消存疑" : "标为存疑"}</button>
+      </div>
+      <div class="q-stem" style="font-size:15.5px">${esc(m.stem)}</div>
+      <details>
+        <summary style="cursor:pointer;color:var(--primary);font-weight:600;font-size:14px">👀 查看答案与解析</summary>
+        <div class="q-explain mt-1">
+          ${m.userAnswer ? `<div><strong>当时作答：</strong><span style="color:var(--coral)">${esc(m.userAnswer)}</span></div>` : ""}
+          <div><strong>正确答案：</strong>${esc(m.answer)}</div>
+          ${m.explanation ? `<div class="mt-1"><strong>解析：</strong>${esc(m.explanation)}</div>` : ""}
+          ${m.note ? `<div class="mt-1"><strong>家长备注：</strong>${esc(m.note)}</div>` : ""}
+        </div>
+      </details>
+      <div class="btn-group mt-2">
+        ${!m.mastered ? `
+          <button class="btn btn-sm btn-primary" onclick="reviewMistake('${esc(m.id)}', true)">✓ 答对了（进阶）</button>
+          <button class="btn btn-sm btn-coral" onclick="reviewMistake('${esc(m.id)}', false)">✗ 还是错了（重置）</button>
+          <button class="btn btn-sm btn-soft" onclick="markMastered('${esc(m.id)}', true)">太简单 / 已掌握</button>
+        ` : `<button class="btn btn-sm" onclick="markMastered('${esc(m.id)}', false)">放回复习队列</button>`}
+        <button class="btn btn-sm" onclick="openVariantFromMistake('${esc(m.id)}')">✨ AI 变式再练</button>
+        <button class="btn btn-sm btn-ghost" onclick="editMistakeNote('${esc(m.id)}')">备注</button>
+        <button class="btn btn-sm btn-ghost" onclick="deleteMistake('${esc(m.id)}')">删除</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function reviewMistake(id, ok) {
+  const m = state.mistakes.find(x => x.id === id);
+  if (!m) return;
+  m.reviewCount = (m.reviewCount || 0) + 1;
+  if (ok) {
+    if (m.stage + 1 >= EBBINGHAUS_DAYS.length) {
+      m.mastered = true;
+      toast("恭喜！完成 15 天周期，已归档为「已掌握」🎉");
+    } else {
+      m.stage++;
+      m.nextReviewAt = Date.now() + EBBINGHAUS_DAYS[m.stage] * 86400000;
+      toast(`真棒！下次复习：${EBBINGHAUS_DAYS[m.stage]} 天后`);
+    }
+  } else {
+    m.stage = 0;
+    m.nextReviewAt = Date.now() + EBBINGHAUS_DAYS[0] * 86400000;
+    toast("没关系，已重置为 1 天后再次巩固");
+  }
+  saveJson("mistakes", state.mistakes);
+  refreshHeaderBadges();
+  renderMistakes();
+}
+function markMastered(id, val) {
+  const m = state.mistakes.find(x => x.id === id);
+  if (!m) return;
+  m.mastered = val;
+  if (!val) { m.stage = 0; m.nextReviewAt = Date.now(); }
+  saveJson("mistakes", state.mistakes);
+  refreshHeaderBadges();
+  renderMistakes();
+}
+function toggleMistakeFlag(id) {
+  const m = state.mistakes.find(x => x.id === id);
+  if (!m) return;
+  m.flagged = !m.flagged;
+  saveJson("mistakes", state.mistakes);
+  renderMistakes();
+}
+function editMistakeNote(id) {
+  const m = state.mistakes.find(x => x.id === id);
+  if (!m) return;
+  const note = prompt("输入家长备注：", m.note || "");
+  if (note === null) return;
+  m.note = note.trim();
+  saveJson("mistakes", state.mistakes);
+  renderMistakes();
+}
+function deleteMistake(id) {
+  if (state.settings.parentLocked) return toast("家长已锁定，请先到设置解锁");
+  if (!confirm("确定删除这条错题吗？")) return;
+  state.mistakes = state.mistakes.filter(x => x.id !== id);
+  saveJson("mistakes", state.mistakes);
+  refreshHeaderBadges();
+  renderMistakes();
+}
+
+function openAddMistakeModal() {
+  document.getElementById("mmStem").value = "";
+  document.getElementById("mmUserAns").value = "";
+  document.getElementById("mmAnswer").value = "";
+  document.getElementById("mmExplain").value = "";
+  openModal("addMistakeModal");
+}
+function saveManualMistake() {
+  const stem = document.getElementById("mmStem").value.trim();
+  if (!stem) return toast("请输入原题或易错词语");
+  addMistake({
+    unitId: Number(document.getElementById("mmUnit").value) || 0,
+    type: document.getElementById("mmType").value,
+    stem,
+    userAnswer: document.getElementById("mmUserAns").value.trim(),
+    answer: document.getElementById("mmAnswer").value.trim(),
+    explanation: document.getElementById("mmExplain").value.trim()
+  });
+  closeModal("addMistakeModal");
+  renderMistakes();
+  toast("已添加错题");
+}
+
+/* ============================================================
+   11. TAB 5: A4 PRINT STUDIO
+   ============================================================ */
+function goPrint(mode, targetVal = null) {
+  switchTab("print");
+  document.getElementById("printMode").value = mode;
+  onPrintModeChange(targetVal);
+}
+
+function onPrintModeChange(presetTarget = null) {
+  const mode = document.getElementById("printMode").value;
+  const unitSel = document.getElementById("printUnit");
+  const unitWrap = document.getElementById("printUnitWrap");
+  document.getElementById("printDictBoxOpt").style.display = mode === "dictation" ? "inline-flex" : "none";
+  document.getElementById("printDictCtxOpt").style.display = mode === "dictation" ? "inline-flex" : "none";
+
+  if (mode === "dictation") {
+    unitWrap.style.display = "flex";
+    unitSel.innerHTML =
+      state.catalog.units.map(u => `<option value="u${u.id}">${esc(u.title)} · ${esc(u.theme)}</option>`).join("") +
+      state.customLists.map(cl => `<option value="c_${esc(cl.id)}">自定义：${esc(cl.name)}</option>`).join("");
+    unitSel.value = presetTarget || state.activeUnitKey;
+  } else if (mode === "classic") {
+    unitWrap.style.display = "flex";
+    unitSel.innerHTML = state.catalog.classics.map(c =>
+      `<option value="${esc(c.id)}">[${c.unitId}单元] ${esc(c.title)}</option>`
+    ).join("");
+    unitSel.value = presetTarget || state.activeClassicId;
+  } else {
+    unitWrap.style.display = "none";
+  }
+  renderPrintSheet();
+}
+
+function renderPrintSheet() {
+  const mode = document.getElementById("printMode").value;
+  const target = document.getElementById("printUnit").value;
+  const student = document.getElementById("printStudentName").value.trim() || "__________";
+  const showAns = document.getElementById("printShowAns").checked;
+  const useTz = document.getElementById("printUseTianzige").checked;
+  const showCtx = document.getElementById("printShowCtx").checked;
+  const today = formatDate(Date.now());
+  const wrap = document.getElementById("printPreviewWrap");
+
+  const headHtml = title => `
+    <div class="ps-head">
+      <h2>${esc(title)}</h2>
+      <div class="ps-meta">
+        <span>姓名：${esc(student)}</span>
+        <span>日期：${today}</span>
+        <span>用时：______ 分钟</span>
+        <span>得分：______ / ______</span>
+        <span>订正：☐</span>
+      </div>
+    </div>`;
+
+  if (mode === "dictation") {
+    let title = "四年级下册听写纸";
+    let words = [];
+    if (target.startsWith("u")) {
+      const u = state.catalog.units.find(x => "u" + x.id === target);
+      if (u) { title = `${u.title}（${u.theme}）听写纸`; words = u.words; }
+    } else {
+      const cl = state.customLists.find(x => "c_" + x.id === target);
+      if (cl) { title = `${cl.name} · 听写纸`; words = cl.words; }
+    }
+    const itemsHtml = words.map((item, i) => `
+      <div class="ps-dict-item">
+        <span class="ps-dict-no">${i + 1}.</span>
+        ${useTz ? `<div class="ps-tianzige">${Array.from(item.w).map(() => `<span class="tz-box"></span>`).join("")}</div>` : `<div style="flex:1"></div>`}
+        ${showCtx && item.c ? `<span class="ps-ctx-small">（${esc(item.c.slice(0, 14))}${item.c.length > 14 ? "…" : ""}）</span>` : ""}
+      </div>`).join("");
+    const ansHtml = showAns ? `
+      <div class="ps-ans-page">
+        <h3 style="margin:0 0 10px">核对答案页 · ${esc(title)}</h3>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;font-size:14.5px">
+          ${words.map((item, i) => `<div><strong>${i + 1}. ${esc(item.w)}</strong> ${item.py ? `<span style="color:#666;font-size:12px">${esc(item.py)}</span>` : ""}</div>`).join("")}
+        </div>
+      </div>` : "";
+    wrap.innerHTML = `<div class="print-sheet">${headHtml(title)}<div class="ps-dict-grid">${itemsHtml}</div>${ansHtml}</div>`;
+  } else if (mode === "classic") {
+    const c = state.catalog.classics.find(x => x.id === target) || state.catalog.classics[0];
+    const title = `古诗文默写单 · 《${c.title}》`;
+    const body = c.lines.map((line, i) => `<div class="ps-line"><span class="ps-dict-no">${i + 1}.</span></div>`).join("");
+    const ansHtml = showAns ? `
+      <div class="ps-ans-page">
+        <h3 style="margin:0 0 8px">核对原文 · 《${esc(c.title)}》 ${esc(c.author)}</h3>
+        <div style="font-family:var(--font-serif);font-size:17px;line-height:1.9">${c.lines.map(esc).join("<br>")}</div>
+        <div style="margin-top:10px;color:#444"><strong>注释：</strong>${esc(c.notes)}</div>
+      </div>` : "";
+    wrap.innerHTML = `<div class="print-sheet">${headHtml(title)}
+      <div class="ps-poem-block">
+        <div style="text-align:center;font-size:19px;font-weight:700;margin-bottom:6px">《${esc(c.title)}》</div>
+        <div style="text-align:center;font-size:14px;color:#555;margin-bottom:14px">朝代/作者：__________________</div>
+        ${body}
+        <div style="margin-top:16px;font-family:var(--font-sans);font-size:13.5px;color:#444"><strong>默写重点自查：</strong>${esc(c.notes.slice(0, 48))}…</div>
+      </div>${ansHtml}</div>`;
+  } else if (mode === "mistakes") {
+    const list = getFilteredMistakes();
+    const title = "错题复习单（四年级下册）";
+    if (!list.length) {
+      wrap.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted)">当前筛选条件下没有错题可打印。</div>`;
+      return;
+    }
+    const itemsHtml = list.map((m, i) => `
+      <div class="ps-q-item">
+        <div><strong>${i + 1}. [${esc(TYPE_LABELS[m.type] || m.type)}]</strong> ${esc(m.stem).replace(/\n/g, "<br>")}</div>
+        <div style="border-bottom:1px solid #bbb;height:30px;margin-top:8px"></div>
+      </div>`).join("");
+    const ansHtml = showAns ? `
+      <div class="ps-ans-page">
+        <h3 style="margin:0 0 10px">错题参考答案页</h3>
+        ${list.map((m, i) => `<div style="margin-bottom:8px"><strong>${i + 1}.</strong> ${esc(m.answer)} ${m.explanation ? `<span style="color:#555">（${esc(m.explanation)}）</span>` : ""}</div>`).join("")}
+      </div>` : "";
+    wrap.innerHTML = `<div class="print-sheet">${headHtml(title)}${itemsHtml}${ansHtml}</div>`;
+  } else if (mode === "quiz") {
+    const q = state.currentQuiz;
+    if (!q || !q.items?.length) {
+      wrap.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted)">还没有生成 AI 练习卷，请先去「AI 智能出题」生成一组题目。</div>`;
+      return;
+    }
+    const itemsHtml = q.items.map((it, i) => `
+      <div class="ps-q-item">
+        <div><strong>${i + 1}.</strong> ${esc(it.stem).replace(/\n/g, "<br>")}</div>
+        ${it.options?.length ? `<div style="margin-top:5px;padding-left:14px">${it.options.map((o, oi) => `<span style="margin-right:18px">${"ABCD"[oi]}. ${esc(o)}</span>`).join("")}</div>` : `<div style="border-bottom:1px solid #bbb;height:32px;margin-top:8px"></div>`}
+      </div>`).join("");
+    const ansHtml = showAns ? `
+      <div class="ps-ans-page">
+        <h3 style="margin:0 0 10px">参考答案与解析 · ${esc(q.title)}</h3>
+        ${q.items.map((it, i) => `<div style="margin-bottom:9px"><strong>${i + 1}. ${esc(it.answer)}</strong><div style="color:#555">${esc(it.explanation)}</div></div>`).join("")}
+      </div>` : "";
+    wrap.innerHTML = `<div class="print-sheet">${headHtml(q.title)}${itemsHtml}${ansHtml}</div>`;
+  }
+}
+
+/* ============================================================
+   12. TAB 6: SETTINGS, CONNECTIVITY TEST, LOCK, BACKUP
+   ============================================================ */
+function isNativeApp() {
+  try {
+    return Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
+  } catch {
+    return false;
+  }
+}
+
+function renderSettingsUI() {
+  const nativeBox = document.getElementById("nativeEnvBadge");
+  if (nativeBox) {
+    nativeBox.innerHTML = isNativeApp()
+      ? `<div class="notice ok" style="margin:0"><span>📱</span><div><strong>已运行在安卓 App 原生模式：</strong>请求将走原生 HTTP 层直连智谱，<strong>已自动绕过浏览器 CORS 跨域限制</strong>，无需代理服务器、无需 VPN。直接填写 API Key 保存即可！</div></div>`
+      : "";
+  }
+  document.getElementById("cfgBaseUrl").value = state.settings.baseUrl || "";
+  document.getElementById("cfgModel").value = state.settings.model || "";
+  updateModelCostHint();
+  document.getElementById("cfgApiKey").value = state.settings.apiKey || "";
+  document.getElementById("cfgThinking").value = state.settings.thinkingMode || "disabled";
+  document.getElementById("cfgJsonMode").checked = Boolean(state.settings.useJsonMode);
+  document.getElementById("cfgWorkerProxy").checked = Boolean(state.settings.workerProxy);
+  populateVoiceSelect();
+
+  const locked = Boolean(state.settings.parentLocked);
+  document.getElementById("settingsLockMask").style.display = locked ? "flex" : "none";
+  document.getElementById("settingsFormWrap").style.opacity = locked ? "0.45" : "1";
+  document.getElementById("settingsFormWrap").style.pointerEvents = locked ? "none" : "auto";
+  document.getElementById("lockToggleBtn").textContent = locked ? "🔒 家长锁定：开" : "🔓 家长锁定：关";
+
+  document.getElementById("backupStatusText").textContent =
+    state.lastBackupAt ? `上次备份：${formatDate(state.lastBackupAt)}（${daysSince(state.lastBackupAt)} 天前）` : "尚未导出过备份";
+}
+
+function applyPreset(kind) {
+  if (kind === "zhipu") {
+    document.getElementById("cfgBaseUrl").value = "https://open.bigmodel.cn/api/paas/v4";
+    document.getElementById("cfgModel").value = "glm-4.7-flash";
+    document.getElementById("cfgThinking").value = "disabled";
+    document.getElementById("cfgJsonMode").checked = true;
+    document.getElementById("cfgWorkerProxy").checked = false;
+    updateModelCostHint();
+    toast("已填入智谱免费档预设，请填写 API Key 后点击保存");
+  }
+}
+
+function updateModelCostHint() {
+  const el = document.getElementById("modelCostHint");
+  if (!el) return;
+  const base = (document.getElementById("cfgBaseUrl")?.value || "").trim().toLowerCase();
+  const model = (document.getElementById("cfgModel")?.value || "").trim().toLowerCase();
+  if (!model) { el.textContent = ""; return; }
+  if (base.includes("bigmodel.cn") && model !== "glm-4.7-flash") {
+    el.style.color = "var(--coral)";
+    el.textContent = "⚠️ 非默认免费档，请核对控制台价格页以免扣费";
+  } else if (model === "glm-4.7-flash") {
+    el.style.color = "var(--primary)";
+    el.textContent = "当前为智谱免费档";
+  } else {
+    el.style.color = "var(--text-muted)";
+    el.textContent = "";
+  }
+}
+
+function toggleKeyVis() {
+  const el = document.getElementById("cfgApiKey");
+  el.type = el.type === "password" ? "text" : "password";
+}
+
+function saveSettings() {
+  state.settings.baseUrl = document.getElementById("cfgBaseUrl").value.trim().replace(/\/+$/, "");
+  state.settings.model = document.getElementById("cfgModel").value.trim();
+  state.settings.apiKey = document.getElementById("cfgApiKey").value.trim();
+  state.settings.thinkingMode = document.getElementById("cfgThinking").value;
+  state.settings.useJsonMode = document.getElementById("cfgJsonMode").checked;
+  state.settings.workerProxy = document.getElementById("cfgWorkerProxy").checked;
+  state.settings.voiceName = document.getElementById("cfgVoice").value;
+  saveJson("settings", state.settings);
+  refreshHeaderBadges();
+  refreshPracticeState();
+  toast("设置已保存到本机浏览器！");
+}
+
+function toggleParentLock() {
+  if (state.settings.parentLocked) {
+    unlockSettingsPrompt();
+  } else {
+    const pin = prompt("请设置 4 位家长解锁 PIN（留空取消）：", state.settings.parentPin || "1234");
+    if (!pin) return;
+    state.settings.parentPin = pin.trim();
+    state.settings.parentLocked = true;
+    saveJson("settings", state.settings);
+    renderSettingsUI();
+    toast("已开启家长锁定");
+  }
+}
+function unlockSettingsPrompt() {
+  const input = prompt("请输入家长 PIN 解锁：");
+  if (input === null) return;
+  if (input.trim() === (state.settings.parentPin || "1234")) {
+    state.settings.parentLocked = false;
+    saveJson("settings", state.settings);
+    renderSettingsUI();
+    toast("已解锁设置");
+  } else {
+    toast("PIN 不正确");
+  }
+}
+
+async function runConnectivityTest() {
+  saveSettings();
+  const box = document.getElementById("testResultBox");
+  box.innerHTML = `<div class="notice info" style="margin:0"><span>⏳</span><div>正在测试接口连通性、CORS 跨域、thinking 参数与 JSON 输出…</div></div>`;
+  const t0 = performance.now();
+  try {
+    const res = await enqueueAI(() => callLLM({
+      messages: [
+        { role: "system", content: "只输出合法 JSON 对象。" },
+        { role: "user", content: '返回 {"ok":true,"msg":"四下语文连通成功"}' }
+      ],
+      taskKind: "test",
+      expectJson: true,
+      temperature: 0.1,
+      maxTokens: 120,
+      onStatus: msg => { box.innerHTML = `<div class="notice info" style="margin:0"><span>⏳</span><div>${esc(msg)}</div></div>`; }
+    }));
+    const ms = Math.round(performance.now() - t0);
+    const parsed = extractJsonRobust(res.content);
+    box.innerHTML = `<div class="notice ok" style="margin:0"><span>✅</span><div><strong>连通成功！</strong>耗时 ${ms} ms ｜ JSON 解析：${parsed ? "正常 ✓" : "需关注"}<br>模型返回：<code>${esc(res.content.slice(0, 120))}</code></div></div>`;
+  } catch (err) {
+    box.innerHTML = `<div class="notice err" style="margin:0"><span>❌</span><div><strong>测试未通过：</strong>${esc(err.message)}</div></div>`;
+  }
+}
+
+/* Backup / Restore */
+function downloadJsonFile(obj, filename) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+function getBackupPayload() {
+  return {
+    app: "yuwen4b",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    customLists: state.customLists,
+    mistakes: state.mistakes
+  };
+}
+
+function applyBackupData(data, mode) {
+  if (!Array.isArray(data.mistakes) && !Array.isArray(data.customLists)) {
+    toast("备份文件格式不正确");
+    return false;
+  }
+  if (mode === "replace") {
+    if (!confirm("覆盖模式将替换现有错题和自定义词表，确定吗？")) return false;
+    state.mistakes = data.mistakes || [];
+    state.customLists = data.customLists || [];
+  } else {
+    const mIds = new Set(state.mistakes.map(x => x.id));
+    (data.mistakes || []).forEach(x => { if (x?.id && !mIds.has(x.id)) state.mistakes.push(x); });
+    const cIds = new Set(state.customLists.map(x => x.id));
+    (data.customLists || []).forEach(x => { if (x?.id && !cIds.has(x.id)) state.customLists.push(x); });
+  }
+  saveJson("mistakes", state.mistakes);
+  saveJson("customLists", state.customLists);
+  refreshHeaderBadges();
+  renderDictUnitChips();
+  renderMistakes();
+  toast(`备份导入成功（当前共 ${state.mistakes.length} 条错题）`);
+  return true;
+}
+
+function exportFullBackup() {
+  downloadJsonFile(getBackupPayload(), `语文四下备份-${formatDate(Date.now())}.json`);
+  state.lastBackupAt = Date.now();
+  saveJson("lastBackupAt", state.lastBackupAt);
+  refreshHeaderBadges();
+  renderSettingsUI();
+  toast("已导出完整备份 JSON（不含 API Key）");
+}
+
+function copyBackupJsonText() {
+  const txt = JSON.stringify(getBackupPayload());
+  copyText(txt, "已复制备份 JSON，可粘贴到微信收藏/备忘录保存");
+  state.lastBackupAt = Date.now();
+  saveJson("lastBackupAt", state.lastBackupAt);
+  refreshHeaderBadges();
+  renderSettingsUI();
+}
+
+function openPasteBackupModal() {
+  const raw = prompt("请粘贴之前复制的备份 JSON 文本（默认采用合并模式，不覆盖已有记录）：");
+  if (!raw || !raw.trim()) return;
+  try {
+    applyBackupData(JSON.parse(raw.trim()), "merge");
+  } catch (e) {
+    toast("JSON 解析失败：" + e.message);
+  }
+}
+
+function importFullBackup(ev, mode) {
+  const file = ev.target.files?.[0];
+  ev.target.value = "";
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      applyBackupData(JSON.parse(String(reader.result)), mode);
+    } catch (e) {
+      toast("JSON 解析失败：" + e.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function clearAllMistakes() {
+  if (state.settings.parentLocked) return toast("家长已锁定，请先解锁");
+  if (!confirm("确定清空所有错题记录吗？建议先导出备份。")) return;
+  state.mistakes = [];
+  saveJson("mistakes", state.mistakes);
+  refreshHeaderBadges();
+  renderMistakes();
+  toast("错题本已清空");
+}
+
+function exportCatalogJson() {
+  downloadJsonFile(state.catalog, `四下教材目录-${formatDate(Date.now())}.json`);
+  toast("已导出目录 JSON");
+}
+function importCatalogJson(ev) {
+  const file = ev.target.files?.[0];
+  ev.target.value = "";
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const cat = JSON.parse(String(reader.result));
+      if (!Array.isArray(cat.units) || !Array.isArray(cat.classics)) {
+        return toast("目录格式必须包含 units 和 classics 数组");
+      }
+      state.catalog = cat;
+      saveJson("catalog", cat);
+      bootstrapViews();
+      toast("已导入自定义教材目录！");
+    } catch (e) {
+      toast("导入失败：" + e.message);
+    }
+  };
+  reader.readAsText(file);
+}
+function resetCatalogToDefault() {
+  if (!confirm("恢复内置统编版四下目录吗？")) return;
+  state.catalog = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+  saveJson("catalog", state.catalog);
+  bootstrapViews();
+  toast("已恢复内置目录");
+}
+
+/* ============================================================
+   13. BOOTSTRAP
+   ============================================================ */
+function bootstrapViews() {
+  // Populate unit filters
+  const unitOpts = `<option value="all">全部单元</option>` +
+    state.catalog.units.map(u => `<option value="${u.id}">${esc(u.title)}</option>`).join("") +
+    `<option value="0">自定义词表</option>`;
+  document.getElementById("mistakeUnitFilter").innerHTML = unitOpts;
+  document.getElementById("mmUnit").innerHTML =
+    state.catalog.units.map(u => `<option value="${u.id}">${esc(u.title)} · ${esc(u.theme)}</option>`).join("") +
+    `<option value="0">其他/自定义</option>`;
+
+  selectDictUnit("u1", true);
+  renderClassicsChips();
+  renderClassicViewer();
+  initPracticeSelectors();
+  onPrintModeChange("u1");
+  renderMistakes();
+  renderSettingsUI();
+  refreshHeaderBadges();
+}
+
+if ("speechSynthesis" in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+bootstrapViews();
+</script>
+</body>
+</html>

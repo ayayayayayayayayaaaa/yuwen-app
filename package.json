@@ -1,0 +1,14 @@
+{
+  "name": "yuwen-4b-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "统编版四年级下册语文学习台（Capacitor Android 原生 HTTP 版）",
+  "scripts": {
+    "build": "node -e \"const fs=require('fs');fs.mkdirSync('www',{recursive:true});fs.copyFileSync('index.html','www/index.html');console.log('Copied index.html -> www/index.html');\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  }
+}

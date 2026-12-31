@@ -1,0 +1,13 @@
+{
+  "appId": "cn.family.yuwen4b",
+  "appName": "语文四下学习台",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}
